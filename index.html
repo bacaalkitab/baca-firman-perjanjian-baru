@@ -4,294 +4,528 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Baca Perjanjian Baru dalam Bahasa Indonesia (Alkitab Yang Terbuka) — 27 kitab, 260 pasal, pencarian ayat, tema, dan renungan singkat. Gratis." />
+<meta name="description" content="Baca Perjanjian Baru dalam Bahasa Indonesia (Alkitab Yang Terbuka) — 27 kitab, 260 pasal, pencarian ayat, tema, rencana baca, bookmark dan highlight. Gratis." />
 <link rel="icon" href="data:," />
 <title>Baca Firman Perjanjian Baru</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
 <style>
   :root{
-    color-scheme: light;
-    --bg:#f4ecd9; --surface:#fffdf6; --surface-alt:#efe4cb; --surface-2:#faf3e0;
-    --text:#1d2138; --dim:#5f6280; --border:#e0d2b2; --accent:#9a6d14; --accent-strong:#7d580d;
-    --on-accent:#fffaf0; --night:#131a36; --night-2:#1e2749; --gold:#d9a441; --gold-soft:#f3dfae;
-    --hero-text:#f6efdb; --hero-dim:#c3c8e6; --mark:#f7dd8f; --mark-text:#4a3803;
-    --sel:#f6e7bd; --shadow:0 10px 30px rgba(74,56,3,.12); --radius:16px;
+    color-scheme: light dark;
+    --bg:#f7f1e3; --surface:#fffdf6; --surface-alt:#efe6d2;
+    --text:#1d2138; --dim:#6a6e8c; --border:#e2d7bd;
+    --accent:#b07f24; --on-accent:#ffffff;
+    --night:#141a33; --night-2:#1e2749; --gold:#d9a441; --parchment:#f7f1e3;
+    --radius:14px;
+    --green:#15803d; --green-text:#166534; --green-tint:rgba(21,128,61,.15); --green-ring:rgba(21,128,61,.4);
+    --red:#dc2626; --red-ring:#fca5a5;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      color-scheme: dark;
-      --bg:#0e1226; --surface:#171e3d; --surface-alt:#1f2750; --surface-2:#141b38;
-      --text:#f0ead8; --dim:#a9aed2; --border:#2c3563; --accent:#d9a441; --accent-strong:#eec26a;
-      --on-accent:#1d2138; --night:#0a0e22; --night-2:#141b38; --gold:#d9a441; --gold-soft:#3a2f10;
-      --hero-text:#f6efdb; --hero-dim:#aab1d8; --mark:#8a6a14; --mark-text:#fff3cf;
-      --sel:#2a2c14; --shadow:0 10px 30px rgba(0,0,0,.35);
+      --bg:#10142a; --surface:#1a2040; --surface-alt:#232b52;
+      --text:#f0ead8; --dim:#a8add0; --border:#2e3766;
+      --accent:#d9a441; --on-accent:#1d2138;
+      --green-text:#86efac;
     }
-  }
-  :root[data-theme="light"]{
-    color-scheme: light;
-    --bg:#f4ecd9; --surface:#fffdf6; --surface-alt:#efe4cb; --surface-2:#faf3e0;
-    --text:#1d2138; --dim:#5f6280; --border:#e0d2b2; --accent:#9a6d14; --accent-strong:#7d580d;
-    --on-accent:#fffaf0; --night:#131a36; --night-2:#1e2749; --gold-soft:#f3dfae;
-    --hero-dim:#c3c8e6; --mark:#f7dd8f; --mark-text:#4a3803; --sel:#f6e7bd;
-    --shadow:0 10px 30px rgba(74,56,3,.12);
-  }
-  :root[data-theme="dark"]{
-    color-scheme: dark;
-    --bg:#0e1226; --surface:#171e3d; --surface-alt:#1f2750; --surface-2:#141b38;
-    --text:#f0ead8; --dim:#a9aed2; --border:#2c3563; --accent:#d9a441; --accent-strong:#eec26a;
-    --on-accent:#1d2138; --night:#0a0e22; --night-2:#141b38; --gold-soft:#3a2f10;
-    --hero-dim:#aab1d8; --mark:#8a6a14; --mark-text:#fff3cf; --sel:#2a2c14;
-    --shadow:0 10px 30px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box}
   [hidden]{display:none!important}
   html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
   body{
-    margin:0; background:var(--bg); color:var(--text);
-    font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     -webkit-font-smoothing:antialiased;
   }
-  button,input,select{font:inherit;color:inherit}
-  button{cursor:pointer}
-  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;background:none;border:0;padding:0}
+  button,select,summary,input:not([type="checkbox"]):not([type="radio"]){min-height:2rem}
   :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
-  .serif{font-family:"Lora","Iowan Old Style",Georgia,serif}
-  .wrap{max-width:920px;margin:0 auto;padding:0 18px 56px}
+  h1,h2,h3,p,ul,dl,dd,blockquote{margin:0}
+  ul{padding:0;list-style:none}
+  .font-display{font-family:"Lora","Iowan Old Style",Georgia,serif}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  /* toolbar */
-  .bar{
-    position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--border);
+  main{max-width:48rem;margin:0 auto;padding:0 1rem 7rem}
+  main.focus{padding-bottom:2.5rem}
+  @media (min-width:640px){
+    main{padding-bottom:4rem;padding-top:3.5rem}
+    main.focus{padding-top:0}
   }
-  .bar-in{max-width:920px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;gap:8px}
-  .bar .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.98rem;background:none;border:0;padding:6px 4px;text-align:left}
-  .brand .mark-ic{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:var(--night);color:var(--gold);display:grid;place-items:center}
-  .bar .spacer{flex:1}
-  .icon-btn{
-    min-width:40px;height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--border);
-    background:var(--surface);display:inline-flex;align-items:center;justify-content:center;gap:7px;
-    font-size:.88rem;font-weight:600;
-  }
-  .icon-btn:hover{border-color:var(--accent)}
-  .icon-btn svg{width:18px;height:18px;flex:0 0 18px}
-  #progress{height:3px;background:transparent}
-  #progress>div{height:100%;width:0;background:var(--gold);transition:width .12s linear}
 
-  /* hero */
+  /* ---------- navigasi utama ---------- */
+  nav.main-nav{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;
+    border-top:1px solid var(--border);
+    background:color-mix(in srgb,var(--surface) 97%,transparent);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  @media (min-width:640px){
+    nav.main-nav{bottom:auto;top:0;border-top:0;border-bottom:1px solid var(--border);padding-bottom:0}
+  }
+  nav.main-nav .in{max-width:48rem;margin:0 auto;display:flex;align-items:stretch;justify-content:space-around;padding:0 .5rem}
+  nav.main-nav button{
+    flex:1;min-height:3.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:.125rem;padding:.5rem;font-size:.75rem;font-weight:500;color:var(--dim);
+  }
+  @media (min-width:640px){
+    nav.main-nav button{flex-direction:row;gap:.5rem;font-size:.875rem}
+  }
+  nav.main-nav button[aria-current="page"]{color:var(--accent)}
+
+  /* ---------- beranda: hero ayat hari ini ---------- */
   .hero{
-    margin-top:22px;border-radius:24px;padding:34px 30px 28px;color:var(--hero-text);
-    background:
-      radial-gradient(560px 300px at 88% -10%, rgba(217,164,65,.34), transparent 62%),
-      radial-gradient(420px 260px at -6% 112%, rgba(88,104,190,.45), transparent 60%),
-      linear-gradient(150deg,var(--night-2),var(--night) 68%);
-    box-shadow:var(--shadow);position:relative;overflow:hidden;
+    position:relative;margin:0 -1rem;overflow:hidden;text-align:center;
+    padding:3rem 1.25rem 2.5rem;color:#f7f1e3;
+    background:radial-gradient(ellipse 90% 55% at 50% 115%,rgba(217,164,65,.55),rgba(217,164,65,0) 60%),
+      linear-gradient(180deg,#10142a 0%,#1e2749 62%,#3a3a5e 100%);
   }
-  .hero::after{content:"✦";position:absolute;right:22px;top:14px;color:rgba(217,164,65,.5);font-size:1.3rem}
-  .hero .date{color:var(--gold);font-weight:700;font-size:.86rem;letter-spacing:.02em}
-  .hero h1{font-family:"Lora",Georgia,serif;font-size:clamp(1.55rem,4.6vw,2.3rem);line-height:1.25;margin:12px 0 6px;font-weight:600;max-width:22em}
-  .hero .ref{color:var(--hero-dim);font-weight:600}
-  .hero .sub{margin:20px 0 0;color:var(--hero-dim);line-height:1.65;max-width:38em;font-size:.98rem}
-  .hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-  .btn{
-    border:0;border-radius:999px;padding:11px 20px;font-weight:700;font-size:.95rem;
-    display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;
+  @media (min-width:640px){ .hero{border-radius:0 0 2rem 2rem} }
+  .hero .date{font-size:.875rem;font-weight:500;letter-spacing:.025em;color:#d9c9a3}
+  .hero .kicker{margin-top:1.25rem;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.22em;color:var(--gold)}
+  .hero blockquote{
+    margin:0.75rem auto 0;max-width:36rem;font-size:1.8rem;font-weight:600;font-style:italic;line-height:1.375;
   }
-  .btn svg{width:17px;height:17px}
-  .btn-gold{background:var(--gold);color:#241a02}
-  .btn-gold:hover{background:#e7b453}
-  .btn-ghost{background:rgba(255,255,255,.08);color:var(--hero-text);border:1px solid rgba(255,255,255,.28)}
-  .btn-ghost:hover{background:rgba(255,255,255,.16)}
-  .btn-plain{background:var(--surface);border:1px solid var(--border);color:var(--text)}
-  .btn-plain:hover{border-color:var(--accent)}
-  .btn-accent{background:var(--accent);color:var(--on-accent)}
+  @media (min-width:640px){ .hero blockquote{font-size:2.6rem} }
+  .hero .ref{
+    margin-top:1rem;font-size:.875rem;font-weight:600;color:var(--gold);
+    text-decoration:underline;text-decoration-color:rgba(217,164,65,.5);text-underline-offset:4px;
+  }
+  .hero .daily-audio{margin-top:.75rem}
+  .hero .daily-audio button{
+    display:inline-flex;align-items:center;gap:.375rem;border-radius:9999px;padding:.5rem 1rem;
+    font-size:.875rem;font-weight:600;color:#f7f1e3;box-shadow:inset 0 0 0 1px rgba(247,241,227,.5);
+  }
+  .hero .acts{margin-top:2rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.75rem}
+  .hero .acts .gold{
+    border-radius:9999px;background:var(--gold);padding:.75rem 1.5rem;font-size:1rem;font-weight:600;
+    color:#1d2138;box-shadow:0 10px 15px -3px rgba(0,0,0,.25);
+  }
+  .hero .acts .ghost{
+    border-radius:9999px;padding:.75rem 1.5rem;font-size:1rem;font-weight:600;color:#f7f1e3;
+    box-shadow:inset 0 0 0 1px rgba(247,241,227,.5);
+  }
+  .hero .counts{margin-top:1.75rem;font-size:.875rem;color:#c9cde4}
 
-  /* search */
-  .search{margin-top:20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
-  .search label{font-weight:800;display:block;margin-bottom:9px}
-  .search-row{display:flex;gap:9px}
-  .search input{
-    flex:1;min-width:0;height:48px;border-radius:12px;border:1px solid var(--border);
-    background:var(--surface-2);padding:0 15px;font-size:1rem;
+  /* ---------- kartu umum ---------- */
+  .card{margin-top:1.5rem;border-radius:1rem;background:var(--surface);padding:1.25rem;box-shadow:0 0 0 1px var(--border)}
+  .card.accent-ring{box-shadow:0 0 0 1px var(--accent)}
+  .card-head{display:flex;align-items:center;gap:.625rem}
+  .icon-circle{
+    display:flex;height:2.5rem;width:2.5rem;flex-shrink:0;align-items:center;justify-content:center;
+    border-radius:9999px;background:var(--surface-alt);color:var(--accent);
   }
-  .search input::placeholder{color:var(--dim)}
-  .search .hint{color:var(--dim);font-size:.86rem;margin:9px 2px 0;line-height:1.55}
+  .icon-circle.filled{background:var(--accent);color:var(--on-accent)}
+  .card-head .grow{min-width:0;flex:1}
+  .card h2{font-size:1.25rem;font-weight:600;line-height:1.4}
+  .card .sub{font-size:.75rem;color:var(--dim)}
+  .card .big-ref{flex-shrink:0;font-size:1rem;font-weight:700;color:var(--accent)}
+  .card .pct{flex-shrink:0;font-size:1.5rem;font-weight:700;color:var(--accent)}
+  .btn-accent{border-radius:9999px;background:var(--accent);padding:.625rem 1.25rem;font-size:.875rem;font-weight:600;color:var(--on-accent)}
+  .btn-accent:disabled{opacity:.5}
+  .btn-ring-accent{border-radius:9999px;padding:.625rem 1.25rem;font-size:.875rem;font-weight:600;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+  .btn-ring-red{border-radius:9999px;padding:.625rem 1.25rem;font-size:.875rem;font-weight:600;color:var(--red);box-shadow:inset 0 0 0 1px var(--red-ring)}
+  .btn-row{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.5rem}
+  .progress-track{margin-top:.75rem;height:.75rem;overflow:hidden;border-radius:9999px;background:var(--surface-alt)}
+  .progress-track>div{height:100%;border-radius:9999px;background:var(--accent);transition:width .3s}
+  .dim-sm{margin-top:.5rem;font-size:.875rem;color:var(--dim)}
+  .target-line{margin-top:.75rem;font-size:.875rem;font-weight:600}
+  .bookmark-verse{margin-top:.75rem;font-size:1.25rem;font-weight:600;line-height:1.625}
+  .empty-bookmark{display:flex;align-items:flex-start;gap:.75rem}
+  .empty-bookmark p{margin-top:.25rem;font-size:.875rem;line-height:1.625;color:var(--dim)}
+  .local-note{margin-top:.75rem;font-size:.75rem;color:var(--dim)}
 
-  section{margin-top:36px}
-  h2.sec{font-family:"Lora",Georgia,serif;font-size:1.5rem;margin:0 0 6px;font-weight:700}
-  p.sec-sub{color:var(--dim);margin:0 0 16px;line-height:1.6}
+  button.highlight-card{
+    display:flex;width:100%;align-items:center;gap:.75rem;border-radius:1rem;background:var(--surface);
+    padding:1.25rem;text-align:left;box-shadow:0 0 0 1px var(--border);
+  }
+  button.highlight-card:hover{box-shadow:0 0 0 1px var(--accent)}
+  button.highlight-card .grow{min-width:0;flex:1}
+  button.highlight-card .t{display:block;font-size:1.25rem;font-weight:600;line-height:1.4}
+  button.highlight-card .d{margin-top:.125rem;display:block;font-size:.875rem;color:var(--dim)}
+  button.highlight-card .badge{
+    flex-shrink:0;border-radius:9999px;background:var(--accent);padding:.25rem .75rem;
+    font-size:.875rem;font-weight:700;color:var(--on-accent);
+  }
+  button.highlight-card .chev{flex-shrink:0;color:var(--dim)}
 
-  .themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:11px}
-  .theme-card{
-    text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-    padding:16px 15px;min-height:96px;display:flex;flex-direction:column;gap:6px;
+  /* ---------- tema & kitab di beranda ---------- */
+  .section-pad{padding-top:2rem}
+  .section-pad h2{font-size:1.875rem;font-weight:600;line-height:1.25}
+  .section-pad .lead{margin-top:.25rem;color:var(--dim)}
+  .section-pad .lead.base{font-size:1rem}
+  .section-pad .lead.sm{font-size:.875rem}
+  .themes-grid{margin-top:1rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:.75rem}
+  .themes-grid button{
+    display:flex;min-height:6rem;flex-direction:column;gap:.375rem;border-radius:var(--radius);
+    background:var(--surface);padding:1rem;text-align:left;box-shadow:0 0 0 1px var(--border);
   }
-  .theme-card:hover{border-color:var(--accent)}
-  .theme-card b{font-family:"Lora",Georgia,serif;font-size:1.08rem}
-  .theme-card span{color:var(--dim);font-size:.84rem;line-height:1.5}
+  .themes-grid button:hover{box-shadow:0 0 0 1px var(--accent)}
+  .themes-grid .t{font-size:1.125rem;font-weight:600;line-height:1.375}
+  .themes-grid .d{font-size:.875rem;line-height:1.625;color:var(--dim)}
 
-  .group-name{font-weight:800;color:var(--accent-strong);margin:26px 0 11px;font-size:.95rem}
-  .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:11px}
-  .book-card{
-    text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-    padding:16px;display:flex;align-items:center;gap:13px;width:100%;
+  .books-anchor{scroll-margin-top:4rem}
+  .group{margin-top:1.75rem}
+  .group h3{font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+  .book-list{margin-top:.75rem;overflow:hidden;border-radius:1rem;background:var(--surface);box-shadow:0 0 0 1px var(--border)}
+  .book-list>li+li{border-top:1px solid var(--border)}
+  .book-row{display:flex;width:100%;align-items:center;gap:.75rem;padding:.875rem 1rem;text-align:left}
+  .book-row .name{min-width:0;flex:1;font-size:1.25rem;font-weight:600}
+  .book-row .meta{flex-shrink:0;font-size:.875rem;color:var(--dim)}
+  .book-row .chev{color:var(--dim);transition:transform .2s}
+  .book-row .chev.open{transform:rotate(90deg)}
+  .mini-track{margin-top:.25rem;display:block;height:.375rem;max-width:10rem;overflow:hidden;border-radius:9999px;background:var(--surface-alt)}
+  .mini-track>span{display:block;height:100%;border-radius:9999px;background:var(--green)}
+  .book-expand{padding:0 1rem 1rem}
+  .book-info{border-radius:.75rem;background:var(--surface-alt);padding:1rem}
+  .book-info .tema{font-size:1.125rem;font-weight:600;line-height:1.375}
+  .book-info .ringkasan{margin-top:.5rem;font-size:.875rem;line-height:1.625;color:var(--dim)}
+  .book-info dl{margin-top:.75rem;display:grid;grid-template-columns:1fr;gap:.375rem;font-size:.875rem}
+  @media (min-width:640px){ .book-info dl{grid-template-columns:repeat(3,1fr)} }
+  .book-info dt{font-weight:600;color:var(--accent)}
+  .pick-label{margin:1rem 0 .5rem;font-size:.875rem;font-weight:600}
+  .chapter-pills{display:flex;flex-wrap:wrap;gap:.375rem}
+  .chapter-pills button{
+    height:2.5rem;min-width:2.5rem;border-radius:9999px;padding:0 .5rem;font-size:.875rem;font-weight:500;
+    background:var(--surface-alt);color:var(--text);
   }
-  .book-card:hover{border-color:var(--accent)}
-  .book-ini{
-    width:44px;height:44px;flex:0 0 44px;border-radius:12px;display:grid;place-items:center;
-    background:var(--gold-soft);color:var(--accent-strong);font-family:"Lora",Georgia,serif;font-weight:700;font-size:1.05rem;
-  }
-  .book-card b{display:block;font-size:1rem}
-  .book-card span{color:var(--dim);font-size:.85rem}
+  .chapter-pills button:hover{background:var(--accent);color:var(--on-accent)}
+  .chapter-pills button.done{background:var(--green-tint);color:var(--green-text);box-shadow:inset 0 0 0 1px var(--green-ring)}
 
-  /* book / reader */
-  .back{background:none;border:0;color:var(--accent-strong);font-weight:700;padding:10px 2px;display:inline-flex;align-items:center;gap:6px;font-size:.95rem}
-  .back svg{width:17px;height:17px}
-  .book-head{margin-top:6px}
-  .book-head h1,.reader-head h1{font-family:"Lora",Georgia,serif;font-size:clamp(1.9rem,6vw,2.7rem);margin:4px 0 8px;line-height:1.15}
-  .book-head .tema{font-family:"Lora",Georgia,serif;font-style:italic;color:var(--accent-strong);font-size:1.13rem;line-height:1.5;margin:0 0 16px}
-  .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:11px;margin:16px 0}
-  .info{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:15px 16px}
-  .info h3{margin:0 0 6px;font-size:.82rem;color:var(--dim);font-weight:700}
-  .info p{margin:0;line-height:1.6}
-  .ringkasan{line-height:1.75;font-size:1.02rem;max-width:44em}
-  .chapters{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
-  .ch-btn{
-    width:52px;height:52px;border-radius:14px;border:1px solid var(--border);background:var(--surface);
-    font-weight:700;font-size:1rem;
+  /* ---------- pembaca pasal ---------- */
+  .reader-head{
+    position:sticky;top:0;z-index:20;margin:0 -1rem;padding:env(safe-area-inset-top,0px) 1rem .5rem;
+    background:color-mix(in srgb,var(--bg) 95%,transparent);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   }
-  .ch-btn:hover{border-color:var(--accent);background:var(--surface-2)}
-  .ch-btn.wide{width:auto;padding:0 20px}
+  .reader-head .row{display:flex;align-items:center;gap:.5rem;padding:.5rem 0}
+  .nav-btn{
+    display:inline-flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;
+    border-radius:9999px;color:var(--dim);flex-shrink:0;
+  }
+  .nav-btn:hover:not(:disabled){background:var(--surface-alt);color:var(--text)}
+  .nav-btn:disabled{opacity:.3}
+  .nav-btn.a-small{font-size:.875rem;font-weight:600}
+  .nav-btn.a-big{font-size:1rem;font-weight:600}
+  .reader-title{min-width:0;flex:1;text-align:center}
+  .reader-title h1{font-size:1.5rem;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .reader-title p{font-size:.75rem;color:var(--dim)}
+  .font-btns{display:flex;align-items:center;gap:.25rem}
+  .chapter-strip{display:flex;gap:.375rem;overflow-x:auto;padding-bottom:.25rem;scrollbar-width:none}
+  .chapter-strip::-webkit-scrollbar{display:none}
+  .chapter-strip button{
+    height:2.25rem;min-width:2.25rem;flex-shrink:0;border-radius:9999px;padding:0 .5rem;
+    font-size:.875rem;font-weight:500;background:var(--surface);color:var(--dim);
+    box-shadow:inset 0 0 0 1px var(--border);
+  }
+  .chapter-strip button.active{background:var(--accent);color:var(--on-accent);box-shadow:none}
+  .chapter-strip button.done{background:var(--green-tint);color:var(--green-text);box-shadow:inset 0 0 0 1px var(--green-ring)}
+  .tool-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem;padding:.25rem 0}
+  .tool-row button{
+    display:inline-flex;align-items:center;gap:.375rem;border-radius:9999px;padding:.5rem 1rem;
+    font-size:.875rem;font-weight:600;
+  }
+  .tool-row .accent{background:var(--accent);color:var(--on-accent)}
+  .tool-row .plain{background:var(--surface);box-shadow:inset 0 0 0 1px var(--border)}
+  .tool-row .done-btn{background:var(--green);color:#fff}
+  .tool-row button:disabled{opacity:.5}
+  .tool-row .focus-theme{box-shadow:inset 0 0 0 1px var(--dim)}
+  .tool-row .focus-theme[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent)}
+  .audio-bar{
+    margin:.25rem auto 0;max-width:65ch;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+    gap:.5rem;border-radius:9999px;padding:.375rem .75rem;font-size:.875rem;
+    background:var(--surface);box-shadow:inset 0 0 0 1px var(--accent);
+  }
+  .audio-bar .status{font-weight:500}
+  .audio-bar .rate{border-radius:9999px;padding:.25rem .625rem;font-size:.75rem;font-weight:600;box-shadow:inset 0 0 0 1px var(--border)}
+  .audio-bar .rate[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);box-shadow:none}
+  .audio-bar .stop{
+    display:inline-flex;align-items:center;gap:.25rem;border-radius:9999px;padding:.25rem .75rem;
+    font-size:.75rem;font-weight:600;color:var(--red);box-shadow:inset 0 0 0 1px var(--red-ring);
+  }
+  .audio-bar .mini-play{
+    display:inline-flex;align-items:center;gap:.25rem;border-radius:9999px;padding:.25rem .75rem;
+    font-size:.75rem;font-weight:600;background:var(--accent);color:var(--on-accent);
+  }
+  .focus-listen{display:flex;justify-content:center;padding-bottom:.25rem}
+  .focus-listen button{
+    display:inline-flex;align-items:center;gap:.375rem;border-radius:9999px;padding:.5rem 1rem;
+    font-size:.875rem;font-weight:600;box-shadow:inset 0 0 0 1px var(--accent);
+  }
 
-  .reader-tools{
-    display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 6px;
-    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:11px 12px;
-  }
-  .reader-tools .sep{flex:1}
-  .tool-btn{
-    min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);
-    font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;gap:7px;
-  }
-  .tool-btn svg{width:16px;height:16px}
-  .tool-btn:hover{border-color:var(--accent)}
-  .tool-btn[disabled]{opacity:.45;cursor:default}
-  .tool-btn.on{background:var(--gold-soft);border-color:var(--accent);color:var(--accent-strong)}
-  select.tool-btn{appearance:none;-webkit-appearance:none}
   .intro{
-    background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);
-    padding:18px 20px;margin:18px 0 8px;
+    margin:.5rem auto 0;max-width:65ch;border-radius:1rem;background:var(--surface);padding:1.25rem;
+    box-shadow:0 0 0 1px var(--border);
   }
-  .intro h2{font-family:"Lora",Georgia,serif;margin:0 0 8px;font-size:1.28rem}
-  .intro p{margin:0;line-height:1.75;color:var(--text)}
-  .verses{margin-top:12px}
-  .verse{
-    display:flex;gap:10px;padding:11px 12px;border-radius:12px;align-items:flex-start;
-    scroll-margin-top:86px;
-  }
-  .verse:nth-child(odd){background:color-mix(in srgb,var(--surface) 55%,transparent)}
-  .verse .num{
-    flex:0 0 2em;text-align:right;color:var(--accent-strong);font-weight:800;font-size:.82rem;
-    padding-top:.42em;font-variant-numeric:tabular-nums;
-  }
-  .verse .txt{flex:1;font-family:"Lora",Georgia,serif;line-height:1.85}
-  .verse .copy{
-    flex:0 0 38px;width:38px;height:38px;border-radius:10px;border:1px solid transparent;background:none;
-    color:var(--dim);display:grid;place-items:center;opacity:.55;
-  }
-  .verse:hover .copy,.verse:focus-within .copy{opacity:1}
-  .verse .copy:hover{border-color:var(--border);background:var(--surface);color:var(--accent-strong)}
-  .verse .copy svg{width:16px;height:16px}
-  .verse.reading{background:var(--sel)}
-  @keyframes flash{0%{box-shadow:0 0 0 3px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}
-  .verse.flash{animation:flash 1.4s ease-out 2;background:var(--sel)}
-  .renungan{
-    margin-top:26px;border-radius:var(--radius);padding:22px;color:var(--hero-text);
-    background:linear-gradient(150deg,var(--night-2),var(--night) 72%);
-  }
-  .renungan h2{font-family:"Lora",Georgia,serif;margin:0 0 10px;font-size:1.3rem;color:var(--gold)}
-  .renungan p{margin:0;line-height:1.8;font-family:"Lora",Georgia,serif;font-size:1.05rem}
-  .pager{display:flex;gap:11px;margin-top:26px}
-  .pager button{
-    flex:1;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-    padding:15px 17px;min-height:64px;
-  }
-  .pager button:hover{border-color:var(--accent)}
-  .pager button.next{text-align:right}
-  .pager small{display:block;color:var(--dim);font-weight:700;margin-bottom:3px}
-  .pager b{font-family:"Lora",Georgia,serif;font-size:1.05rem}
-  .pager button[disabled]{opacity:.4;cursor:default}
+  .kicker{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--accent)}
+  .intro h2{margin-top:.375rem;font-size:1.5rem;font-weight:600;line-height:1.375}
+  .intro>p{margin-top:.5rem;line-height:1.625;color:var(--dim)}
+  .intro details{margin-top:1rem}
+  .intro summary{cursor:pointer;font-size:.875rem;font-weight:600;color:var(--accent)}
+  .intro details .book-info{margin-top:.75rem}
 
-  /* results */
-  .result{
-    display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);
-    border-radius:var(--radius);padding:15px 17px;margin-bottom:10px;
+  article.verses{margin:0 auto;max-width:65ch;padding:1rem 0}
+  .verse{border-radius:.5rem;transition:background-color .2s}
+  .verse.marked,.verse.speaking{box-shadow:inset 0 0 0 1px var(--accent)}
+  .verse.speaking{background:rgba(217,164,65,.35)}
+  @keyframes verse-flash{0%{box-shadow:0 0 0 2px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}
+  .verse.flash{animation:verse-flash 1.6s ease-out 2}
+  @media (prefers-reduced-motion: reduce){ .verse.flash{box-shadow:0 0 0 2px var(--gold)} }
+  .verse .line{display:flex;align-items:flex-start}
+  .verse .main{
+    min-width:0;flex:1;border-radius:.5rem;padding:.25rem .5rem;text-align:left;line-height:1.625;
   }
-  .result:hover{border-color:var(--accent)}
-  .result b{color:var(--accent-strong)}
-  .result p{margin:6px 0 0;font-family:"Lora",Georgia,serif;line-height:1.7}
-  mark{background:var(--mark);color:var(--mark-text);border-radius:3px;padding:0 2px}
-  .empty{background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);padding:26px;text-align:center;color:var(--dim);line-height:1.7}
+  .verse .main:hover{background:var(--surface-alt)}
+  .verse sup{margin-right:.375rem;vertical-align:super;font-size:.62em;font-weight:700;color:var(--accent)}
+  .verse .txt{font-weight:600}
+  .verse .last-read{
+    margin-top:.125rem;display:flex;align-items:center;gap:.25rem;padding-left:1.25rem;
+    font-size:.68em;font-weight:700;color:var(--accent);
+  }
+  .verse .note{margin-top:.125rem;display:block;padding-left:1.25rem;font-size:.72em;font-style:italic;color:var(--dim)}
+  .verse .side{margin-top:.25rem;display:flex;flex-shrink:0;flex-direction:column;align-items:center}
+  .verse .side button{
+    display:flex;height:2.5rem;width:2.5rem;align-items:center;justify-content:center;border-radius:9999px;color:var(--dim);
+  }
+  .verse .side button:hover{background:var(--surface-alt);color:var(--accent)}
+  .verse .side button.on{background:var(--accent);color:var(--on-accent)}
+  .verse .side button.copied{background:var(--green);color:#fff}
 
-  footer{margin-top:52px;border-top:1px solid var(--border);padding-top:22px;color:var(--dim);line-height:1.75;font-size:.9rem}
-  footer b{color:var(--text)}
-  .toast{
-    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    transform:translate(-50%,16px);background:var(--night);color:var(--hero-text);border:1px solid rgba(217,164,65,.5);
-    padding:12px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:60;
-    max-width:calc(100vw - 32px);text-align:center;box-shadow:var(--shadow);
+  .reflection{
+    margin:0 auto 1.25rem;max-width:65ch;border-radius:1rem;padding:1.25rem;
+    background:linear-gradient(160deg,var(--surface) 0%,var(--surface-alt) 100%);
+    box-shadow:0 0 0 1px var(--accent);
   }
-  .toast.show{opacity:1;transform:translate(-50%,0)}
-  @media (max-width:560px){
-    .wrap{padding:0 14px 48px}
-    .bar-in{padding:8px 14px}
-    .hero{padding:26px 20px 22px;border-radius:20px}
-    .books{grid-template-columns:1fr 1fr}
-    .book-card{padding:13px;gap:10px}
-    .book-ini{width:38px;height:38px;flex-basis:38px}
-    .search-row{flex-direction:column}
-    .search-row .btn{justify-content:center}
-    .verse{padding:10px 6px;gap:7px}
-    .verse .num{flex-basis:1.7em}
-    .pager{flex-direction:column}
-    .pager button.next{text-align:left}
-    .icon-btn .lbl{display:none}
-    .icon-btn{padding:0 11px}
+  .reflection .body{margin-top:.5rem;font-size:1.25rem;font-weight:500;line-height:1.625}
+  .reflection .hint{margin-top:.75rem;font-size:.875rem;color:var(--dim)}
+
+  .done-wrap{margin:0 auto;max-width:65ch;padding-bottom:1rem}
+  .done-wrap button{
+    display:flex;width:100%;align-items:center;justify-content:center;gap:.5rem;border-radius:9999px;
+    padding:.875rem 1.25rem;font-size:1rem;font-weight:600;background:var(--accent);color:var(--on-accent);
   }
+  .done-wrap button.is-done{background:var(--green);color:#fff}
+  .done-wrap p{margin-top:.5rem;text-align:center;font-size:.875rem;color:var(--dim)}
+  .chapter-nav{margin:0 auto;display:flex;max-width:65ch;align-items:center;justify-content:space-between;gap:.75rem;padding-bottom:1rem}
+  .chapter-nav button{
+    display:inline-flex;align-items:center;gap:.35rem;border-radius:9999px;padding:.6rem 1rem;
+    border:1px solid var(--border);background:var(--surface);font-size:.875rem;font-weight:500;
+  }
+  .chapter-nav button:hover{border-color:var(--accent);color:var(--accent)}
+
+  footer{
+    margin-top:2.5rem;border-top:1px solid var(--border);padding-top:1rem;text-align:center;
+    font-size:.75rem;line-height:1.625;color:var(--dim);
+  }
+  footer .medium{font-weight:500}
+
+  .notice{
+    position:fixed;left:0;right:0;z-index:40;margin:0 auto;width:fit-content;max-width:90vw;
+    bottom:calc(6rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    border-radius:9999px;background:var(--night);padding:.5rem 1rem;font-size:.875rem;color:var(--parchment);
+    box-shadow:0 10px 15px -3px rgba(0,0,0,.3);text-align:center;
+  }
+  @media (min-width:640px){ .notice{bottom:2rem} }
+
+  /* ---------- halaman dalam (rencana / highlight / cari) ---------- */
+  .page{padding-top:2rem}
+  .page h1{font-size:1.875rem;font-weight:600;line-height:1.25}
+  .page .lead{margin-top:.25rem;font-size:.875rem;line-height:1.625;color:var(--dim)}
+  .page h2.sec{margin-top:2rem;font-size:1.5rem;font-weight:600}
+
+  .plan-summary{margin-top:1.25rem;border-radius:1rem;background:var(--surface);padding:1.25rem;box-shadow:0 0 0 1px var(--border)}
+  .plan-summary .top{display:flex;align-items:flex-end;justify-content:space-between;gap:.75rem}
+  .plan-summary .pct-big{font-size:2.25rem;font-weight:700;line-height:1}
+  .plan-summary .sub{margin-top:.375rem;font-size:.875rem;color:var(--dim)}
+  .plan-summary .right{text-align:right;font-size:.875rem}
+  .plan-summary .streak{font-weight:600;color:var(--accent)}
+  .plan-summary .right .dim{color:var(--dim)}
+  .plan-summary .progress-track{margin-top:1rem;height:.875rem}
+  .plan-summary .finished{margin-top:1rem;font-size:1.5rem;font-weight:600}
+  .pace-grid{margin-top:.75rem;display:grid;grid-template-columns:1fr;gap:.5rem}
+  @media (min-width:640px){ .pace-grid{grid-template-columns:repeat(2,1fr)} }
+  .pace-grid button{
+    border-radius:1rem;padding:.875rem 1rem;text-align:left;font-size:1rem;font-weight:600;
+    background:var(--surface);box-shadow:inset 0 0 0 1px var(--border);
+  }
+  .pace-grid button[aria-checked="true"]{background:var(--accent);color:var(--on-accent);box-shadow:none}
+  .plan-actions{margin-top:.75rem;display:flex;flex-wrap:wrap;gap:.5rem}
+  .plan-actions .primary{border-radius:9999px;background:var(--accent);padding:.75rem 1.5rem;font-size:1rem;font-weight:600;color:var(--on-accent)}
+  .plan-actions .danger{border-radius:9999px;padding:.75rem 1.5rem;font-size:1rem;font-weight:600;color:var(--red);box-shadow:inset 0 0 0 1px var(--red-ring)}
+  .today-list{margin-top:.75rem;display:flex;flex-direction:column;gap:.5rem}
+  .today-list li{
+    display:flex;align-items:center;gap:.5rem;border-radius:1rem;background:var(--surface);
+    padding:.75rem;box-shadow:0 0 0 1px var(--accent);
+  }
+  .today-list .open{min-width:0;flex:1;text-align:left}
+  .today-list .open .t{display:block;font-size:1.25rem;font-weight:600}
+  .today-list .open .d{font-size:.875rem;color:var(--dim)}
+  .today-list .finish{
+    display:flex;flex-shrink:0;align-items:center;gap:.25rem;border-radius:9999px;
+    background:var(--green);padding:.625rem 1rem;font-size:.875rem;font-weight:600;color:#fff;
+  }
+  .schedule{margin-top:.75rem;overflow:hidden;border-radius:1rem;background:var(--surface);box-shadow:0 0 0 1px var(--border)}
+  .schedule li{display:flex;align-items:baseline;gap:.75rem;padding:.75rem 1rem}
+  .schedule li+li{border-top:1px solid var(--border)}
+  .schedule .day{width:8rem;flex-shrink:0;font-size:.875rem;font-weight:600}
+  .schedule .refs{display:flex;flex-wrap:wrap;gap:.25rem .5rem}
+  .schedule .refs button{
+    font-weight:500;color:var(--accent);text-decoration:underline;
+    text-decoration-color:color-mix(in srgb,var(--accent) 40%,transparent);text-underline-offset:2px;
+  }
+  .book-progress{margin-top:.75rem;display:flex;flex-direction:column;gap:.5rem}
+  .book-progress button{
+    display:flex;width:100%;align-items:center;gap:.75rem;border-radius:1rem;background:var(--surface);
+    padding:.75rem 1rem;text-align:left;box-shadow:0 0 0 1px var(--border);
+  }
+  .book-progress button:hover{box-shadow:0 0 0 1px var(--accent)}
+  .book-progress .grow{min-width:0;flex:1}
+  .book-progress .name{display:block;font-size:1.125rem;font-weight:600;line-height:1.4}
+  .book-progress .track{margin-top:.375rem;display:block;height:.5rem;overflow:hidden;border-radius:9999px;background:var(--surface-alt)}
+  .book-progress .track>span{display:block;height:100%;border-radius:9999px;background:var(--green)}
+  .book-progress .count{flex-shrink:0;font-size:.875rem;font-weight:500;color:var(--dim)}
+  .reset-card{margin-top:2rem;border-radius:1rem;background:var(--surface);padding:1.25rem;box-shadow:0 0 0 1px var(--border)}
+  .reset-card h2{font-size:1.25rem;font-weight:600}
+  .reset-card p{margin-top:.25rem;font-size:.875rem;color:var(--dim)}
+  .reset-card .row{margin-top:.75rem;display:flex;flex-wrap:wrap;gap:.5rem}
+  .reset-card .confirm{border-radius:9999px;background:var(--red);padding:.625rem 1.25rem;font-size:.875rem;font-weight:600;color:#fff}
+  .reset-card .cancel{border-radius:9999px;padding:.625rem 1.25rem;font-size:.875rem;font-weight:600;box-shadow:inset 0 0 0 1px var(--border)}
+  .reset-card .start{border-radius:9999px;padding:.625rem 1.25rem;font-size:.875rem;font-weight:600;color:var(--red);box-shadow:inset 0 0 0 1px var(--red-ring)}
+
+  .filter-row{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.5rem}
+  .filter-row button{border-radius:9999px;padding:.5rem 1rem;font-size:.875rem;font-weight:600}
+  .filter-row .all{background:var(--surface);box-shadow:inset 0 0 0 1px var(--border)}
+  .filter-row .all[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);box-shadow:none}
+  .filter-row .color{color:#1d2138}
+  .filter-row .color[aria-pressed="true"]{box-shadow:0 0 0 2px var(--text)}
+  .empty-card{margin-top:2rem;border-radius:1rem;background:var(--surface);padding:1.5rem;text-align:center;box-shadow:0 0 0 1px var(--border)}
+  .empty-card .t{font-size:1.25rem;font-weight:500}
+  .empty-card p{margin-top:.5rem;font-size:.875rem;line-height:1.625;color:var(--dim)}
+  .hl-list{margin-top:1.25rem;display:flex;flex-direction:column;gap:.75rem}
+  .hl-list li{overflow:hidden;border-radius:1rem;background:var(--surface);box-shadow:0 0 0 1px var(--border)}
+  .hl-list .open{display:block;width:100%;padding:.875rem 1rem .5rem;text-align:left}
+  .hl-list .verse-text{display:block;border-radius:.5rem;padding:.5rem .75rem;font-size:1.25rem;font-weight:600;line-height:1.625}
+  .hl-list .meta{margin-top:.5rem;display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;padding:0 .25rem}
+  .hl-list .meta .ref{font-size:.875rem;font-weight:700;color:var(--accent)}
+  .hl-list .meta .date{font-size:.75rem;color:var(--dim)}
+  .hl-list .note{margin-top:.25rem;display:block;padding:0 .25rem;font-size:.875rem;font-style:italic;color:var(--dim)}
+  .hl-list .del-row{display:flex;justify-content:flex-end;padding:0 .75rem .5rem}
+  .hl-list .del{
+    display:flex;align-items:center;gap:.25rem;border-radius:9999px;padding:.375rem .75rem;
+    font-size:.875rem;font-weight:500;color:var(--red);
+  }
+  .hl-list .del:hover{background:#fef2f2}
+
+  .theme-chips{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.5rem}
+  .theme-chips button{
+    border-radius:9999px;padding:.625rem 1rem;font-size:.875rem;font-weight:600;
+    background:var(--surface);box-shadow:inset 0 0 0 1px var(--border);
+  }
+  .theme-chips button:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+  .theme-chips button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);box-shadow:none}
+  .theme-detail{margin-top:1rem;border-radius:1rem;background:var(--surface);padding:1.25rem;box-shadow:0 0 0 1px var(--accent)}
+  .theme-detail h2{font-size:1.5rem;font-weight:600}
+  .theme-detail .desc{margin-top:.25rem;font-size:.875rem;line-height:1.625;color:var(--dim)}
+  .theme-detail ul{margin-top:1rem;display:flex;flex-direction:column;gap:.625rem}
+  .theme-detail li button{
+    display:block;width:100%;border-radius:.75rem;background:var(--surface-alt);
+    padding:.75rem 1rem;text-align:left;
+  }
+  .theme-detail li button:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+  .theme-detail .vt{display:block;font-size:1.25rem;font-weight:600;line-height:1.625}
+  .theme-detail .vr{margin-top:.25rem;display:block;font-size:.875rem;font-weight:700;color:var(--accent)}
+  .search-form{margin-top:1rem;display:flex;gap:.5rem}
+  .search-form input{
+    min-width:0;flex:1;border-radius:9999px;border:1px solid var(--border);background:var(--surface);
+    padding:.75rem 1.25rem;font-size:1rem;outline:none;
+  }
+  .search-form input:focus{border-color:var(--accent)}
+  .search-form button{
+    flex-shrink:0;border-radius:9999px;background:var(--accent);padding:.75rem 1.5rem;
+    font-size:1rem;font-weight:600;color:var(--on-accent);
+  }
+  .search-status{margin-top:1rem;font-size:.875rem;color:var(--dim)}
+  .hit-list{margin-top:1rem;display:flex;flex-direction:column;gap:.625rem}
+  .hit-list button{
+    display:block;width:100%;border-radius:1rem;background:var(--surface);padding:.75rem 1rem;
+    text-align:left;box-shadow:0 0 0 1px var(--border);
+  }
+  .hit-list button:hover{box-shadow:0 0 0 1px var(--accent)}
+  .hit-list .ref{font-size:.875rem;font-weight:700;color:var(--accent)}
+  .hit-list .vt{margin-top:.125rem;display:block;font-size:1.25rem;font-weight:600;line-height:1.625}
+  mark{border-radius:.25rem;padding:0 .125rem;background:rgba(247,209,84,.65);color:inherit}
+
+  /* ---------- lembar highlight ---------- */
+  .sheet-overlay{
+    position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(0,0,0,.5);
+  }
+  @media (min-width:640px){ .sheet-overlay{align-items:center} }
+  .sheet{
+    max-height:88vh;width:100%;max-width:32rem;overflow-y:auto;background:var(--surface);
+    border-radius:1.5rem 1.5rem 0 0;padding:1.25rem;
+    padding-bottom:calc(1.25rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  @media (min-width:640px){ .sheet{border-radius:1.5rem;padding-bottom:1.25rem} }
+  .sheet .head{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem}
+  .sheet h2{font-size:1.5rem;font-weight:600}
+  .sheet .close{
+    display:flex;height:2.5rem;width:2.5rem;align-items:center;justify-content:center;
+    border-radius:9999px;color:var(--dim);
+  }
+  .sheet .close:hover{background:var(--surface-alt)}
+  .sheet .preview{
+    margin-top:.5rem;border-radius:.75rem;padding:.625rem .75rem;
+    font-size:1.25rem;font-weight:600;line-height:1.625;
+  }
+  .sheet .bookmark-btn{
+    margin-top:1rem;display:flex;width:100%;align-items:center;justify-content:center;gap:.5rem;
+    border-radius:9999px;padding:.75rem 1rem;font-size:1rem;font-weight:600;
+    color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);
+  }
+  .sheet .bookmark-btn.on{background:var(--accent);color:var(--on-accent);box-shadow:none}
+  .sheet .label{margin-top:1rem;font-size:.875rem;font-weight:600}
+  .sheet .label .opt{font-weight:400;color:var(--dim)}
+  .sheet .colors{margin-top:.5rem;display:flex;gap:.5rem}
+  .sheet .colors button{
+    display:flex;height:2.75rem;flex:1;align-items:center;justify-content:center;border-radius:9999px;
+    font-size:.875rem;font-weight:600;color:#1d2138;
+  }
+  .sheet .colors button[aria-checked="true"]{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--text)}
+  .sheet textarea{
+    margin-top:.375rem;width:100%;border-radius:.75rem;border:1px solid var(--border);
+    background:var(--bg);padding:.625rem .75rem;font-size:1rem;outline:none;resize:vertical;
+  }
+  .sheet textarea:focus{border-color:var(--accent)}
+  .sheet .error{margin-top:.5rem;font-size:.875rem;font-weight:500;color:var(--red)}
+  .sheet .actions{margin-top:1.25rem;display:flex;gap:.5rem}
+  .sheet .actions .del{
+    display:flex;align-items:center;gap:.375rem;border-radius:9999px;padding:.75rem 1rem;
+    font-size:.875rem;font-weight:600;color:var(--red);box-shadow:inset 0 0 0 1px var(--red-ring);
+  }
+  .sheet .actions .save{
+    flex:1;border-radius:9999px;background:var(--accent);padding:.75rem 1rem;
+    font-size:1rem;font-weight:600;color:var(--on-accent);
+  }
+  .sheet .local-note{margin-top:.75rem;text-align:center}
+
   @media print{
-    .bar,.reader-tools,.pager,.verse .copy,.toast{display:none!important}
+    nav.main-nav,.notice,.sheet-overlay,.tool-row,.chapter-strip,.chapter-nav{display:none!important}
     body{background:#fff}
+    main{padding-bottom:1rem}
   }
 </style>
 </head>
 <body>
-<header class="bar">
-  <div class="bar-in">
-    <button class="brand" data-action="home" aria-label="Ke beranda">
-      <span class="mark-ic" aria-hidden="true">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M6.5 8.5h11"/></svg>
-      </span>
-      <span>Baca Firman</span>
-    </button>
-    <span class="spacer"></span>
-    <button class="icon-btn" data-action="goto-search" aria-label="Cari ayat">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      <span class="lbl">Cari ayat</span>
-    </button>
-    <button class="icon-btn" data-action="toggle-theme" aria-label="Ganti tema terang atau gelap">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 13.2A8.5 8.5 0 1 1 10.8 4 6.8 6.8 0 0 0 20 13.2Z"/></svg>
-      <span class="lbl" id="theme-lbl">Gelap</span>
-    </button>
-  </div>
-  <div id="progress" aria-hidden="true"><div></div></div>
-</header>
-
-<main class="wrap" id="app" aria-live="polite"></main>
-<div class="toast" id="toast" role="status"></div>
-
+<main id="atas-halaman"></main>
+<div id="notice-slot"></div>
+<div id="nav-slot"></div>
+<div id="sheet-slot"></div>
 <script>
 "use strict";
 /* Teks Perjanjian Baru: Alkitab Yang Terbuka (AYT) © 2011-2024 YLSA-AYT,
@@ -778,443 +1012,1442 @@ var ABBR = {
   yud:"JUD",yudas:"JUD",wah:"REV",wahyu:"REV"
 };
 
-var app = document.getElementById("app");
+
+/* ===== Aplikasi Baca Firman (versi publik statis) =====
+   Tampilan dan perilaku meniru versi privatnya. Bookmark, highlight,
+   progres, rencana baca, dan pengaturan tersimpan di localStorage
+   browser pengunjung sendiri (di perangkat ini), tanpa server. */
+
 var BY_CODE = {};
-BOOKS.forEach(function(b){ BY_CODE[b.code]=b; });
-var state = { view:"home", code:null, chapter:1, font:18, query:"", themeKey:null };
-var toastTimer = null;
-
-function esc(s){
-  return String(s).replace(/[&<>"']/g,function(c){
-    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
-  });
-}
-function verseText(code,ch,v){
-  var b=BY_CODE[code]; if(!b) return "";
-  var c=b.chapters[ch-1]; if(!c) return "";
-  return c[v-1]||"";
-}
-function refLabel(code,ch,v){
-  var b=BY_CODE[code]; var name=b?b.name:code;
-  return v ? name+" "+ch+":"+v : name+" "+ch;
-}
-function toast(msg){
-  var t=document.getElementById("toast");
-  t.textContent=msg; t.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(function(){ t.classList.remove("show"); },2400);
-}
-function copyText(text,msg){
-  function done(){ toast(msg||"Ayat disalin ✓"); }
-  function fallback(){
-    var ta=document.createElement("textarea");
-    ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
-    document.body.appendChild(ta); ta.select();
-    try{ document.execCommand("copy"); done(); }
-    catch(e){ toast("Gagal menyalin — salin manual ya"); }
-    document.body.removeChild(ta);
-  }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(done,fallback);
-  } else fallback();
-}
-function verseCopyText(code,ch,v){
-  return "“"+verseText(code,ch,v)+"”\n— "+refLabel(code,ch,v)+" (AYT)";
-}
-var ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-var ICON_BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>';
-var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5Z"/></svg>';
-var ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></svg>';
-var ICON_STOP = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
-var ICON_BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.5-4.2-2-8-2v14c3.8 0 6.2.5 8 2 1.8-1.5 4.2-2 8-2V4c-3.8 0-6.2.5-8 2Z"/><path d="M12 6v14"/></svg>';
-var ICON_SHUFFLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4l10 10h4"/><path d="m18 14 3 3-3 3"/><path d="M3 17h4l2.5-2.5"/><path d="M14.5 9.5 17 7h4"/><path d="m18 4 3 3-3 3"/></svg>';
-
-function footerHTML(){
-  return '<footer>'+
-    '<p><b>Baca Firman — Perjanjian Baru</b> · 27 kitab · 260 pasal · gratis untuk dibaca dan dibagikan.</p>'+
-    '<p>Teks Alkitab: <b>Alkitab Yang Terbuka (AYT)</b> © 2011–2024 YLSA-AYT, digunakan secara non-komersial '+
-    'dengan lisensi CC BY-NC-SA, melalui eBible.org. Pengantar pasal dan renungan singkat ditulis untuk '+
-    'membantu memahami konteks bacaan.</p>'+
-    '<p>“Langit dan bumi akan berlalu, tetapi perkataan-Ku tidak akan berlalu.” — Matius 24:35 (AYT)</p>'+
-  '</footer>';
-}
-
-/* ---------- Beranda ---------- */
-function verseOfDay(){
-  var now=new Date();
-  var start=new Date(now.getFullYear(),0,0);
-  var day=Math.floor((now-start)/86400000);
-  return DAILY_REFS[day % DAILY_REFS.length];
-}
-function homeHTML(){
-  var r=verseOfDay();
-  var dateStr=new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-  var groups=[], seen={};
-  BOOKS.forEach(function(b){
-    if(!seen[b.group]){ seen[b.group]=[]; groups.push({name:b.group,books:seen[b.group]}); }
+BOOKS.forEach(function (b) { BY_CODE[b.code] = b; });
+var GROUPS = [];
+(function () {
+  var seen = {};
+  BOOKS.forEach(function (b) {
+    if (!seen[b.group]) { seen[b.group] = []; GROUPS.push({ name: b.group, books: seen[b.group] }); }
     seen[b.group].push(b);
   });
-  var h='';
-  h+='<div class="hero">';
-  h+='<div class="date">Ayat hari ini · '+esc(dateStr)+'</div>';
-  h+='<h1>“'+esc(verseText(r[0],r[1],r[2]))+'”</h1>';
-  h+='<div class="ref">'+esc(refLabel(r[0],r[1],r[2]))+' · Alkitab Yang Terbuka</div>';
-  h+='<p class="sub">Baca seluruh Perjanjian Baru dalam Bahasa Indonesia — lengkap dengan pengantar '+
-     'dan renungan singkat di setiap pasal. Gratis, tanpa perlu mendaftar.</p>';
-  h+='<div class="acts">';
-  h+='<button class="btn btn-gold" data-action="open-verse" data-code="'+r[0]+'" data-ch="'+r[1]+'" data-v="'+r[2]+'">'+ICON_BOOK+' Baca pasalnya</button>';
-  h+='<button class="btn btn-ghost" data-action="copy-verse" data-code="'+r[0]+'" data-ch="'+r[1]+'" data-v="'+r[2]+'">'+ICON_COPY+' Salin ayat</button>';
-  h+='<button class="btn btn-ghost" data-action="random-verse">'+ICON_SHUFFLE+' Ayat acak</button>';
-  h+='</div></div>';
+})();
+var TOTAL_CHAPTERS = BOOKS.reduce(function (n, b) { return n + b.chapters.length; }, 0);
+var TOTAL_VERSES = BOOKS.reduce(function (n, b) {
+  return n + b.chapters.reduce(function (m, c) { return m + c.length; }, 0);
+}, 0);
+var ALL_CHAPTERS = [];
+BOOKS.forEach(function (b) {
+  b.chapters.forEach(function (_, i) { ALL_CHAPTERS.push({ code: b.code, name: b.name, chapter: i + 1 }); });
+});
 
-  h+='<form class="search" id="search-form">';
-  h+='<label for="q">Cari ayat atau kata</label>';
-  h+='<div class="search-row">';
-  h+='<input id="q" type="search" autocomplete="off" placeholder="Mis. kasih, jangan takut, atau Yohanes 3:16" value="'+esc(state.query)+'" />';
-  h+='<button class="btn btn-accent" type="submit">Cari</button>';
-  h+='</div>';
-  h+='<p class="hint">Ketik kata untuk mencari di seluruh Perjanjian Baru, atau ketik referensi seperti '+
-     '<b>Roma 8</b> / <b>Filipi 4:13</b> untuk langsung membuka ayatnya.</p>';
-  h+='</form>';
-
-  h+='<section><h2 class="sec">Baca menurut tema</h2>';
-  h+='<p class="sec-sub">Ayat-ayat kunci untuk keadaan yang sedang kamu hadapi hari ini.</p>';
-  h+='<div class="themes">';
-  THEMES.forEach(function(t){
-    h+='<button class="theme-card" data-action="open-theme" data-key="'+esc(t.key)+'"><b>'+esc(t.label)+'</b><span>'+esc(t.description)+'</span></button>';
-  });
-  h+='</div></section>';
-
-  h+='<section><h2 class="sec">Kitab-kitab Perjanjian Baru</h2>';
-  h+='<p class="sec-sub">Pilih kitab, lalu pilih pasal. Setiap pasal dilengkapi pengantar dan renungan singkat.</p>';
-  groups.forEach(function(g){
-    h+='<div class="group-name">'+esc(g.name)+'</div><div class="books">';
-    g.books.forEach(function(b){
-      var ini=b.name.replace(/^[0-9]\s*/,"").charAt(0);
-      if(/^[0-9]/.test(b.name)) ini=b.name.charAt(0)+ini;
-      h+='<button class="book-card" data-action="open-book" data-code="'+b.code+'">'+
-         '<span class="book-ini" aria-hidden="true">'+esc(ini)+'</span>'+
-         '<span><b>'+esc(b.name)+'</b><span>'+b.chapters.length+' pasal</span></span></button>';
-    });
-    h+='</div>';
-  });
-  h+='</section>';
-  h+=footerHTML();
-  return h;
+var FOCUS_THEMES = {
+  terang: { label: "Terang", bg: "#fffdf6", text: "#1d2138", dim: "#6a6e8c" },
+  sepia: { label: "Sepia", bg: "#f3e5c8", text: "#433422", dim: "#8a7355" },
+  malam: { label: "Malam", bg: "#10142a", text: "#f0ead8", dim: "#a8add0" }
+};
+var COLORS = [
+  { key: "kuning", label: "Kuning", bg: "rgba(247, 209, 84, 0.55)", swatch: "#f7d154" },
+  { key: "hijau", label: "Hijau", bg: "rgba(127, 203, 143, 0.5)", swatch: "#7fcb8f" },
+  { key: "biru", label: "Biru", bg: "rgba(127, 178, 229, 0.5)", swatch: "#7fb2e5" },
+  { key: "merah", label: "Merah muda", bg: "rgba(242, 167, 184, 0.55)", swatch: "#f2a7b8" }
+];
+function colorBg(c) {
+  for (var i = 0; i < COLORS.length; i++) if (COLORS[i].key === c) return COLORS[i].bg;
+  return COLORS[0].bg;
 }
+var FONT_SIZES = [18, 21, 23, 26];
 
-/* ---------- Kitab ---------- */
-function bookHTML(code){
-  var b=BY_CODE[code], info=BOOK_INFO[code]||{};
-  var h='<button class="back" data-action="home">'+ICON_BACK+' Semua kitab</button>';
-  h+='<div class="book-head"><h1>'+esc(b.name)+'</h1>';
-  if(info.tema) h+='<p class="tema">'+esc(info.tema)+'</p>';
-  if(info.ringkasan) h+='<p class="ringkasan">'+esc(info.ringkasan)+'</p>';
-  h+='<div class="info-grid">';
-  if(info.penulis) h+='<div class="info"><h3>Penulis</h3><p>'+esc(info.penulis)+'</p></div>';
-  if(info.tahun) h+='<div class="info"><h3>Perkiraan tahun penulisan</h3><p>'+esc(info.tahun)+'</p></div>';
-  if(info.ayatKunci) h+='<div class="info"><h3>Ayat kunci</h3><p class="serif">'+esc(info.ayatKunci)+'</p></div>';
-  h+='<div class="info"><h3>Jumlah pasal</h3><p>'+b.chapters.length+' pasal</p></div>';
-  h+='</div>';
-  h+='<h2 class="sec" style="margin-top:26px">Pilih pasal</h2>';
-  h+='<div class="chapters">';
-  for(var i=1;i<=b.chapters.length;i++){
-    h+='<button class="ch-btn" data-action="open-chapter" data-code="'+code+'" data-ch="'+i+'" aria-label="'+esc(b.name)+' pasal '+i+'">'+i+'</button>';
-  }
-  h+='</div></div>';
-  h+=footerHTML();
-  return h;
-}
-
-/* ---------- Baca pasal ---------- */
-function neighbour(code,ch,dir){
-  var idx=BOOKS.findIndex(function(b){return b.code===code;});
-  var b=BOOKS[idx];
-  if(dir>0){
-    if(ch<b.chapters.length) return {code:code,ch:ch+1};
-    if(idx<BOOKS.length-1) return {code:BOOKS[idx+1].code,ch:1};
-    return null;
-  }else{
-    if(ch>1) return {code:code,ch:ch-1};
-    if(idx>0){ var p=BOOKS[idx-1]; return {code:p.code,ch:p.chapters.length}; }
-    return null;
-  }
-}
-function readerHTML(code,ch){
-  var b=BY_CODE[code];
-  var verses=b.chapters[ch-1]||[];
-  var guide=(CHAPTER_GUIDE[code]||[])[ch-1];
-  var prev=neighbour(code,ch,-1), next=neighbour(code,ch,1);
-  var h='<button class="back" data-action="open-book" data-code="'+code+'">'+ICON_BACK+' '+esc(b.name)+'</button>';
-  h+='<div class="reader-head"><h1>'+esc(b.name)+' '+ch+'</h1></div>';
-  h+='<div class="reader-tools" role="group" aria-label="Alat baca">';
-  if("speechSynthesis" in window){
-    h+='<button class="tool-btn" id="tts-main" data-action="tts-toggle">'+ICON_PLAY+' Dengarkan</button>';
-    h+='<button class="tool-btn" id="tts-stop" data-action="tts-stop" hidden>'+ICON_STOP+' Berhenti</button>';
-    h+='<select class="tool-btn" id="tts-rate" aria-label="Kecepatan suara">'+
-       '<option value="0.85">0,85×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option></select>';
-  }
-  h+='<span class="sep"></span>';
-  h+='<button class="tool-btn" data-action="font-down" aria-label="Perkecil huruf">A−</button>';
-  h+='<button class="tool-btn" data-action="font-up" aria-label="Perbesar huruf">A+</button>';
-  h+='<button class="tool-btn" data-action="copy-chapter" data-code="'+code+'" data-ch="'+ch+'">'+ICON_COPY+' Salin pasal</button>';
-  h+='</div>';
-  if(guide){
-    h+='<div class="intro"><h2>'+esc(guide[0])+'</h2><p>'+esc(guide[1])+'</p></div>';
-  }
-  h+='<div class="verses" id="verses" style="font-size:'+state.font+'px">';
-  verses.forEach(function(t,i){
-    var v=i+1;
-    h+='<div class="verse" id="v'+v+'"><span class="num">'+v+'</span>'+
-       '<span class="txt">'+esc(t)+'</span>'+
-       '<button class="copy" data-action="copy-verse" data-code="'+code+'" data-ch="'+ch+'" data-v="'+v+'" '+
-       'aria-label="Salin '+esc(refLabel(code,ch,v))+'" title="Salin ayat">'+ICON_COPY+'</button></div>';
-  });
-  h+='</div>';
-  if(guide){
-    h+='<div class="renungan"><h2>Renungan singkat</h2><p>'+esc(guide[2])+'</p></div>';
-  }
-  h+='<nav class="pager" aria-label="Pasal sebelum dan sesudah">';
-  if(prev) h+='<button data-action="open-chapter" data-code="'+prev.code+'" data-ch="'+prev.ch+'"><small>← Pasal sebelumnya</small><b>'+esc(refLabel(prev.code,prev.ch))+'</b></button>';
-  else h+='<button disabled><small>← Pasal sebelumnya</small><b>Awal Perjanjian Baru</b></button>';
-  if(next) h+='<button class="next" data-action="open-chapter" data-code="'+next.code+'" data-ch="'+next.ch+'"><small>Pasal berikutnya →</small><b>'+esc(refLabel(next.code,next.ch))+'</b></button>';
-  else h+='<button class="next" disabled><small>Pasal berikutnya →</small><b>Akhir Perjanjian Baru</b></button>';
-  h+='</nav>';
-  h+=footerHTML();
-  return h;
-}
-
-/* ---------- Tema ---------- */
-function themeHTML(key){
-  var t=null;
-  THEMES.forEach(function(x){ if(x.key===key) t=x; });
-  if(!t) return homeHTML();
-  var h='<button class="back" data-action="home">'+ICON_BACK+' Beranda</button>';
-  h+='<div class="book-head"><h1>'+esc(t.label)+'</h1><p class="tema">'+esc(t.description)+'</p></div>';
-  t.refs.forEach(function(r){
-    h+='<div class="result" role="button" tabindex="0" data-action="open-verse" data-code="'+r[0]+'" data-ch="'+r[1]+'" data-v="'+r[2]+'">'+
-       '<b>'+esc(refLabel(r[0],r[1],r[2]))+'</b><p>“'+esc(verseText(r[0],r[1],r[2]))+'”</p></div>';
-  });
-  h+='<p style="margin-top:20px"><button class="btn btn-plain" data-action="search-keyword" data-q="'+esc(t.keyword)+'">Cari semua ayat tentang “'+esc(t.keyword)+'”</button></p>';
-  h+=footerHTML();
-  return h;
-}
-
-/* ---------- Pencarian ---------- */
-function parseRef(q){
-  var s=q.trim().toLowerCase().replace(/\s+/g," ");
-  var m=s.match(/^(.+?)\s+(\d+)(?:\s*[:.]\s*(\d+))?$/);
-  if(!m) return null;
-  var name=m[1].trim();
-  var code=ABBR[name];
-  if(!code){
-    for(var i=0;i<BOOKS.length;i++){
-      if(BOOKS[i].name.toLowerCase()===name){ code=BOOKS[i].code; break; }
+/* ---------- penyimpanan lokal ---------- */
+var STORE_KEY = "baca-firman-publik-v1";
+var store = {
+  highlights: [],          // {book, chapter, verse, color, note, created_at}
+  bookmark: null,          // {book, chapter, verse, updated_at}
+  progress: [],            // {book, chapter, completed_at}
+  plan: null,              // {pace, started_at}
+  settings: { lastBook: "JOH", lastChapter: 1, fontStep: 1 },
+  focusTheme: "sepia"
+};
+try {
+  var saved = JSON.parse(window.localStorage.getItem(STORE_KEY) || "null");
+  if (saved && typeof saved === "object") {
+    if (Array.isArray(saved.highlights)) store.highlights = saved.highlights;
+    if (saved.bookmark && BY_CODE[saved.bookmark.book]) store.bookmark = saved.bookmark;
+    if (Array.isArray(saved.progress)) store.progress = saved.progress;
+    if (saved.plan && [1, 2, 3, 5].indexOf(saved.plan.pace) !== -1) store.plan = saved.plan;
+    if (saved.settings && BY_CODE[saved.settings.lastBook]) {
+      store.settings.lastBook = saved.settings.lastBook;
+      store.settings.lastChapter = Math.min(
+        Math.max(1, saved.settings.lastChapter || 1),
+        BY_CODE[saved.settings.lastBook].chapters.length
+      );
+      store.settings.fontStep = Math.min(3, Math.max(0, saved.settings.fontStep || 0));
     }
+    if (FOCUS_THEMES[saved.focusTheme]) store.focusTheme = saved.focusTheme;
   }
-  if(!code) return null;
-  var b=BY_CODE[code];
-  var ch=parseInt(m[2],10);
-  if(ch<1||ch>b.chapters.length) return {error:refLabel(code,1).replace(/ 1$/,"")+" hanya memiliki "+b.chapters.length+" pasal."};
-  var v=m[3]?parseInt(m[3],10):null;
-  if(v && (v<1||v>b.chapters[ch-1].length)) return {error:refLabel(code,ch)+" hanya memiliki "+b.chapters[ch-1].length+" ayat."};
-  return {code:code,ch:ch,v:v};
+} catch (e) { /* localStorage tidak tersedia: tetap bisa membaca */ }
+function persist() {
+  try { window.localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { /* abaikan */ }
 }
-function searchHTML(q){
-  var needle=q.trim().toLowerCase();
-  var results=[], total=0;
-  BOOKS.forEach(function(b){
-    b.chapters.forEach(function(chVerses,ci){
-      chVerses.forEach(function(t,vi){
-        if(t.toLowerCase().indexOf(needle)!==-1){
-          total++;
-          if(results.length<120) results.push({code:b.code,ch:ci+1,v:vi+1,text:t});
+
+/* ---------- state tampilan ---------- */
+var state = {
+  view: "beranda",           // beranda | baca | rencana | highlight | cari
+  bookCode: store.settings.lastBook,
+  chapter: store.settings.lastChapter,
+  fontStep: store.settings.fontStep,
+  focus: false,
+  flashVerse: null,
+  copiedRef: null,
+  expandedBook: null,
+  cariThemeKey: THEMES[0].key,
+  searchQuery: "",
+  searchSubmitted: "",
+  highlightFilter: "semua",
+  planPace: store.plan ? store.plan.pace : 1,
+  confirmReset: false,
+  dailySpeaking: false,
+  sheet: null                // {book, chapter, verse, color, note, error}
+};
+var audio = { status: "idle", speakingVerse: null, rate: 1, session: null };
+var noticeTimer = null, copiedTimer = null, flashTimer = null;
+
+var mainEl = document.getElementById("atas-halaman");
+var navSlot = document.getElementById("nav-slot");
+var noticeSlot = document.getElementById("notice-slot");
+var sheetSlot = document.getElementById("sheet-slot");
+
+/* ---------- util ---------- */
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function verseText(code, ch, v) {
+  var b = BY_CODE[code]; if (!b) return "";
+  var c = b.chapters[ch - 1]; if (!c) return "";
+  return c[v - 1] || "";
+}
+function refLabel(code, ch, v) {
+  var name = BY_CODE[code] ? BY_CODE[code].name : code;
+  return v ? name + " " + ch + ":" + v : name + " " + ch;
+}
+function refKey(book, ch, v) { return book + ":" + ch + ":" + v; }
+function chapterKey(book, ch) { return book + ":" + ch; }
+function addDays(date, days) { var d = new Date(date); d.setDate(d.getDate() + days); return d; }
+function formatDateID(date) {
+  return date.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+}
+function localDayKey(date) { return date.getFullYear() + "-" + date.getMonth() + "-" + date.getDate(); }
+function doneSet() {
+  var s = {};
+  store.progress.forEach(function (r) { s[chapterKey(r.book, r.chapter)] = true; });
+  return s;
+}
+function highlightMap() {
+  var m = {};
+  store.highlights.forEach(function (h) { m[refKey(h.book, h.chapter, h.verse)] = h; });
+  return m;
+}
+function isBookmarked(code, ch, v) {
+  var b = store.bookmark;
+  return !!b && b.book === code && b.chapter === ch && b.verse === v;
+}
+function scrollPageTop() {
+  var el = document.getElementById("atas-halaman");
+  if (el) el.scrollIntoView({ block: "start" });
+  window.scrollTo({ top: 0 });
+}
+function showNotice(msg) {
+  noticeSlot.innerHTML = '<div role="status" class="notice">' + esc(msg) + "</div>";
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(function () { noticeSlot.innerHTML = ""; }, 2800);
+}
+function verseOfTheDay() {
+  var now = new Date();
+  var start = new Date(now.getFullYear(), 0, 0);
+  var day = Math.floor((now - start) / 86400000);
+  var r = DAILY_REFS[day % DAILY_REFS.length];
+  return { code: r[0], chapter: r[1], verse: r[2], text: verseText(r[0], r[1], r[2]) };
+}
+function searchVerses(query, limit) {
+  var q = query.trim().toLowerCase();
+  if (q.length < 3) return [];
+  var hits = [];
+  for (var i = 0; i < BOOKS.length; i++) {
+    var book = BOOKS[i];
+    for (var c = 0; c < book.chapters.length; c++) {
+      var verses = book.chapters[c];
+      for (var v = 0; v < verses.length; v++) {
+        if (verses[v].toLowerCase().indexOf(q) !== -1) {
+          hits.push({ code: book.code, chapter: c + 1, verse: v + 1, text: verses[v] });
+          if (hits.length >= (limit || 100)) return hits;
         }
-      });
-    });
-  });
-  var h='<button class="back" data-action="home">'+ICON_BACK+' Beranda</button>';
-  h+='<div class="book-head"><h1 style="font-size:clamp(1.5rem,5vw,2.1rem)">Hasil pencarian: “'+esc(q.trim())+'”</h1>';
-  h+='<p class="sec-sub">'+(total===0?"Tidak ditemukan ayat yang mengandung kata itu.":
-      total+" ayat ditemukan"+(total>results.length?" — menampilkan "+results.length+" pertama":"")+". Ketuk hasil untuk membaca pasalnya.")+'</p></div>';
-  if(total===0){
-    h+='<div class="empty">Coba kata lain, misalnya <b>kasih</b>, <b>iman</b>, <b>damai sejahtera</b>, atau <b>jangan takut</b>.<br/>'+
-       'Atau ketik referensi seperti <b>Yohanes 3:16</b>.</div>';
+      }
+    }
   }
-  var re=new RegExp("("+needle.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig");
-  results.forEach(function(r){
-    h+='<div class="result" role="button" tabindex="0" data-action="open-verse" data-code="'+r.code+'" data-ch="'+r.ch+'" data-v="'+r.v+'">'+
-       '<b>'+esc(refLabel(r.code,r.ch,r.v))+'</b><p>'+esc(r.text).replace(re,"<mark>$1</mark>")+'</p></div>';
+  return hits;
+}
+function parseRef(q) {
+  var s = q.trim().toLowerCase().replace(/\s+/g, " ");
+  var m = s.match(/^(.+?)\s+(\d+)(?:\s*[:.]\s*(\d+))?$/);
+  if (!m) return null;
+  var name = m[1].trim();
+  var code = ABBR[name];
+  if (!code) {
+    for (var i = 0; i < BOOKS.length; i++) {
+      if (BOOKS[i].name.toLowerCase() === name) { code = BOOKS[i].code; break; }
+    }
+  }
+  if (!code) return null;
+  var b = BY_CODE[code];
+  var ch = parseInt(m[2], 10);
+  if (ch < 1 || ch > b.chapters.length) {
+    return { error: b.name + " hanya memiliki " + b.chapters.length + " pasal." };
+  }
+  var v = m[3] ? parseInt(m[3], 10) : null;
+  if (v && (v < 1 || v > b.chapters[ch - 1].length)) {
+    return { error: refLabel(code, ch) + " hanya memiliki " + b.chapters[ch - 1].length + " ayat." };
+  }
+  return { code: code, ch: ch, v: v };
+}
+
+/* ---------- ikon ---------- */
+function icon(d, size) {
+  size = size || 20;
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+}
+function bookmarkIcon(filled, size) {
+  size = size || 20;
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" aria-hidden="true" fill="' +
+    (filled ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="1.8" ' +
+    'stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
+}
+function copyIcon(size) {
+  size = size || 20;
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" aria-hidden="true" fill="none" ' +
+    'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+    '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+}
+var ICONS = {
+  home: "M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z",
+  book: "M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5",
+  marker: "M9 11l-4.5 4.5L3 21l5.5-1.5L13 15 M14 4l6 6-8.5 8.5a2.1 2.1 0 0 1-3 0L5 15a2.1 2.1 0 0 1 0-3z",
+  search: "M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12z M20 20l-3.8-3.8",
+  left: "M15 5l-7 7 7 7",
+  right: "M9 5l7 7-7 7",
+  x: "M6 6l12 12M18 6L6 18",
+  trash: "M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13 M10 11v6 M14 11v6",
+  check: "M5 13l4 4L19 7",
+  calendar: "M5 5h14v16H5z M5 10h14 M8 3v4 M16 3v4 M9 15l2 2 4-4",
+  play: "M7 4l13 8-13 8z",
+  pause: "M7 4h4v16H7z M13 4h4v16h-4z",
+  stop: "M6 6h12v12H6z",
+  focus: "M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5",
+  volume: "M4 10v4h3l5 4V6l-5 4z M15.5 9.5a4 4 0 0 1 0 5 M18 7a7.5 7.5 0 0 1 0 10"
+};
+
+/* ---------- aksi data ---------- */
+function saveSettings() {
+  store.settings = { lastBook: state.bookCode, lastChapter: state.chapter, fontStep: state.fontStep };
+  persist();
+}
+function toggleBookmark(code, ch, v) {
+  if (isBookmarked(code, ch, v)) {
+    store.bookmark = null;
+    persist();
+    showNotice("Bookmark dihapus.");
+  } else {
+    store.bookmark = { book: code, chapter: ch, verse: v, updated_at: new Date().toISOString() };
+    persist();
+    showNotice("Bookmark disimpan di " + refLabel(code, ch, v) + ".");
+  }
+}
+function toggleDone(code, ch) {
+  var done = doneSet();
+  var isDone = !!done[chapterKey(code, ch)];
+  if (isDone) {
+    store.progress = store.progress.filter(function (r) { return !(r.book === code && r.chapter === ch); });
+  } else {
+    store.progress.push({ book: code, chapter: ch, completed_at: new Date().toISOString() });
+  }
+  persist();
+  var total = store.progress.length;
+  showNotice(isDone
+    ? "Tanda selesai " + refLabel(code, ch) + " dibatalkan."
+    : refLabel(code, ch) + " selesai. Progres " + total + "/" + TOTAL_CHAPTERS + " pasal.");
+}
+function copyVerse(code, ch, v) {
+  var payload = "“" + verseText(code, ch, v) + "”\n— " + refLabel(code, ch, v) + " (AYT)";
+  function done(ok) {
+    if (ok) {
+      state.copiedRef = refKey(code, ch, v);
+      clearTimeout(copiedTimer);
+      copiedTimer = setTimeout(function () { state.copiedRef = null; renderKeepScroll(); }, 2000);
+      showNotice("Ayat " + refLabel(code, ch, v) + " disalin.");
+      renderKeepScroll();
+    } else {
+      showNotice("Gagal menyalin ayat. Coba lagi.");
+    }
+  }
+  function fallback() {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = payload;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      done(ok);
+    } catch (e) { done(false); }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(payload).then(function () { done(true); }, fallback);
+  } else fallback();
+}
+
+/* ---------- audio ---------- */
+function stopAudio() {
+  if (audio.session) audio.session.cancelled = true;
+  audio.session = null;
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  audio.status = "idle";
+  audio.speakingVerse = null;
+}
+function speakVerse(code, ch, verse, rate) {
+  var book = BY_CODE[code];
+  var texts = book ? book.chapters[ch - 1] : [];
+  var text = texts[verse - 1];
+  if (!book || text === undefined) {
+    stopAudio();
+    showNotice("Selesai mendengarkan " + refLabel(code, ch) + ".");
+    renderKeepScroll();
+    return;
+  }
+  var session = { cancelled: false };
+  audio.session = session;
+  var spoken = verse === 1
+    ? book.name + " pasal " + ch + ". Ayat 1. " + text
+    : "Ayat " + verse + ". " + text;
+  var utter = new SpeechSynthesisUtterance(spoken);
+  utter.lang = "id-ID";
+  utter.rate = rate;
+  var voices = window.speechSynthesis.getVoices();
+  var voice = null;
+  voices.forEach(function (v) { if (!voice && v.lang.toLowerCase().indexOf("id") === 0) voice = v; });
+  if (!voice) voices.forEach(function (v) { if (!voice && v.lang.toLowerCase().indexOf("ms") === 0) voice = v; });
+  if (voice) utter.voice = voice;
+  utter.onstart = function () {
+    if (session.cancelled) return;
+    audio.status = "playing";
+    audio.speakingVerse = verse;
+    renderKeepScroll();
+    var el = document.getElementById("ayat-" + verse);
+    if (el) el.scrollIntoView({ block: "center", behavior: "smooth" });
+  };
+  utter.onend = function () { if (!session.cancelled) speakVerse(code, ch, verse + 1, rate); };
+  utter.onerror = function (e) {
+    if (session.cancelled || e.error === "canceled" || e.error === "interrupted") return;
+    stopAudio();
+    showNotice("Audio tidak bisa diputar di perangkat ini. Coba lagi.");
+    renderKeepScroll();
+  };
+  window.speechSynthesis.speak(utter);
+}
+function startAudio() {
+  if (!("speechSynthesis" in window)) {
+    showNotice("Perangkat ini tidak mendukung audio bacaan.");
+    return;
+  }
+  if (audio.status === "paused") {
+    window.speechSynthesis.resume();
+    audio.status = "playing";
+    renderKeepScroll();
+    return;
+  }
+  if (audio.session) audio.session.cancelled = true;
+  window.speechSynthesis.cancel();
+  audio.status = "playing";
+  renderKeepScroll();
+  speakVerse(state.bookCode, state.chapter, audio.speakingVerse || 1, audio.rate);
+}
+function pauseAudio() {
+  window.speechSynthesis.pause();
+  audio.status = "paused";
+  renderKeepScroll();
+}
+function changeAudioRate(rate) {
+  audio.rate = rate;
+  if (audio.status !== "idle" && audio.speakingVerse) {
+    if (audio.session) audio.session.cancelled = true;
+    window.speechSynthesis.cancel();
+    audio.status = "playing";
+    speakVerse(state.bookCode, state.chapter, audio.speakingVerse, rate);
+  }
+  renderKeepScroll();
+}
+function toggleDailyAudio() {
+  if (!("speechSynthesis" in window)) {
+    showNotice("Perangkat ini tidak mendukung audio bacaan.");
+    return;
+  }
+  if (state.dailySpeaking) {
+    window.speechSynthesis.cancel();
+    state.dailySpeaking = false;
+    renderKeepScroll();
+    return;
+  }
+  var daily = verseOfTheDay();
+  var utter = new SpeechSynthesisUtterance(
+    "Ayat hari ini. " + refLabel(daily.code, daily.chapter, daily.verse) + ". " + daily.text
+  );
+  utter.lang = "id-ID";
+  var voices = window.speechSynthesis.getVoices();
+  for (var i = 0; i < voices.length; i++) {
+    if (voices[i].lang.toLowerCase().indexOf("id") === 0) { utter.voice = voices[i]; break; }
+  }
+  utter.onend = function () { state.dailySpeaking = false; renderKeepScroll(); };
+  utter.onerror = function () { state.dailySpeaking = false; renderKeepScroll(); };
+  state.dailySpeaking = true;
+  renderKeepScroll();
+  window.speechSynthesis.speak(utter);
+}
+
+/* ---------- navigasi ---------- */
+function openChapter(code, ch, verse) {
+  var book = BY_CODE[code];
+  if (!book) return;
+  stopAudio();
+  state.dailySpeaking = false;
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  state.bookCode = code;
+  state.chapter = Math.min(Math.max(1, ch), book.chapters.length);
+  state.view = "baca";
+  state.flashVerse = verse || null;
+  saveSettings();
+  render();
+  if (verse) {
+    setTimeout(function () {
+      var el = document.getElementById("ayat-" + verse);
+      if (el) el.scrollIntoView({ block: "center", behavior: "smooth" });
+    }, 60);
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(function () { state.flashVerse = null; renderKeepScroll(); }, 3600);
+  } else {
+    requestAnimationFrame(scrollPageTop);
+  }
+}
+function stepChapter(delta) {
+  var idx = -1;
+  BOOKS.forEach(function (b, i) { if (b.code === state.bookCode) idx = i; });
+  var current = BOOKS[idx];
+  if (!current) return;
+  var next = state.chapter + delta;
+  if (next >= 1 && next <= current.chapters.length) openChapter(state.bookCode, next);
+  else if (delta > 0 && BOOKS[idx + 1]) openChapter(BOOKS[idx + 1].code, 1);
+  else if (delta < 0 && BOOKS[idx - 1]) openChapter(BOOKS[idx - 1].code, BOOKS[idx - 1].chapters.length);
+}
+function goView(view) {
+  if (view !== state.view) {
+    stopAudio();
+    state.dailySpeaking = false;
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  }
+  state.view = view;
+  render();
+  requestAnimationFrame(scrollPageTop);
+}
+
+/* ---------- potongan tampilan ---------- */
+function bookInfoHTML(code) {
+  var info = BOOK_INFO[code];
+  if (!info) return "";
+  return '<div class="book-info">' +
+    '<p class="tema font-display">' + esc(info.tema) + "</p>" +
+    '<p class="ringkasan">' + esc(info.ringkasan) + "</p>" +
+    "<dl>" +
+    "<div><dt>Penulis</dt><dd>" + esc(info.penulis) + "</dd></div>" +
+    "<div><dt>Ditulis</dt><dd>" + esc(info.tahun) + "</dd></div>" +
+    "<div><dt>Ayat kunci</dt><dd>" + esc(info.ayatKunci) + "</dd></div>" +
+    "</dl></div>";
+}
+function footerHTML() {
+  return "<footer>Teks Alkitab: <span class=\"medium\">Alkitab Yang Terbuka (AYT)</span> © 2011–2024 " +
+    "YLSA-AYT, lisensi CC BY-NC-SA, melalui eBible.org. Perjanjian Baru: " + BOOKS.length + " kitab · " +
+    TOTAL_CHAPTERS + " pasal · " + TOTAL_VERSES.toLocaleString("id-ID") + " ayat. " +
+    "Digunakan secara non-komersial.</footer>";
+}
+
+function homeHTML() {
+  var daily = verseOfTheDay();
+  var today = new Date().toLocaleDateString("id-ID", {
+    weekday: "long", day: "numeric", month: "long", year: "numeric"
   });
-  h+=footerHTML();
+  var bookmark = store.bookmark;
+  var lastRef = bookmark
+    ? refLabel(bookmark.book, bookmark.chapter, bookmark.verse)
+    : refLabel(state.bookCode, state.chapter);
+  var done = doneSet();
+  var doneCount = store.progress.length;
+  var remaining = ALL_CHAPTERS.filter(function (c) { return !done[chapterKey(c.code, c.chapter)]; });
+  var pace = store.plan ? store.plan.pace : 1;
+  var todayTarget = remaining.slice(0, pace);
+  var pct = Math.round((doneCount / TOTAL_CHAPTERS) * 100);
+  var h = "";
+
+  h += '<section class="hero">';
+  h += '<p class="date">' + esc(today) + "</p>";
+  h += '<p class="kicker">Ayat Hari Ini</p>';
+  h += '<blockquote class="font-display">“' + esc(daily.text) + '”</blockquote>';
+  h += '<div><button type="button" class="ref" data-action="open-verse" data-code="' + daily.code +
+    '" data-ch="' + daily.chapter + '" data-v="' + daily.verse + '">' +
+    esc(refLabel(daily.code, daily.chapter, daily.verse)) + " (AYT)</button></div>";
+  h += '<div class="daily-audio"><button type="button" data-action="daily-audio" aria-pressed="' +
+    state.dailySpeaking + '" aria-label="' +
+    (state.dailySpeaking ? "Berhenti mendengarkan ayat hari ini" : "Dengarkan ayat hari ini") + '">' +
+    icon(state.dailySpeaking ? ICONS.stop : ICONS.volume, 16) +
+    (state.dailySpeaking ? "Berhenti" : "Dengarkan Ayat Hari Ini") + "</button></div>";
+  h += '<div class="acts">';
+  h += '<button type="button" class="gold" data-action="continue">Lanjut Membaca · ' + esc(lastRef) + "</button>";
+  h += '<button type="button" class="ghost" data-action="scroll-books">Pilih Kitab</button>';
+  h += "</div>";
+  h += '<p class="counts">' + BOOKS.length + " kitab · " + TOTAL_CHAPTERS + " pasal · " +
+    TOTAL_VERSES.toLocaleString("id-ID") + " ayat" +
+    (store.highlights.length > 0 ? " · " + store.highlights.length + " ayat di-highlight" : "") + "</p>";
+  h += "</section>";
+
+  if (bookmark) {
+    h += '<section aria-label="Bookmark terakhir dibaca" class="card accent-ring">';
+    h += '<div class="card-head">';
+    h += '<span class="icon-circle filled">' + bookmarkIcon(true, 19) + "</span>";
+    h += '<div class="grow"><h2 class="font-display">Terakhir Dibaca</h2>' +
+      '<p class="sub">Bookmark disimpan ' +
+      esc(new Date(bookmark.updated_at).toLocaleDateString("id-ID", {
+        day: "numeric", month: "long", year: "numeric"
+      })) + " · tersimpan di perangkat ini</p></div>";
+    h += '<span class="big-ref">' + esc(refLabel(bookmark.book, bookmark.chapter, bookmark.verse)) + "</span>";
+    h += "</div>";
+    h += '<p class="bookmark-verse font-display">“' +
+      esc(verseText(bookmark.book, bookmark.chapter, bookmark.verse)) + '”</p>';
+    h += '<div class="btn-row">';
+    h += '<button type="button" class="btn-accent" data-action="open-verse" data-code="' + bookmark.book +
+      '" data-ch="' + bookmark.chapter + '" data-v="' + bookmark.verse + '">Lanjut dari Ayat Ini</button>';
+    h += '<button type="button" class="btn-ring-red" data-action="clear-bookmark" aria-label="Hapus bookmark ' +
+      esc(refLabel(bookmark.book, bookmark.chapter, bookmark.verse)) + '">Hapus Bookmark</button>';
+    h += "</div></section>";
+  } else {
+    h += '<section aria-label="Bookmark terakhir dibaca" class="card empty-bookmark">';
+    h += '<span class="icon-circle">' + bookmarkIcon(false, 19) + "</span>";
+    h += "<div><h2 class=\"font-display\">Bookmark Terakhir Dibaca</h2>" +
+      "<p>Belum ada bookmark. Saat membaca, ketuk ikon bookmark di samping ayat terakhir yang " +
+      "dibaca — posisinya akan muncul di sini supaya mudah dilanjutkan. Bookmark tersimpan di " +
+      "perangkat ini.</p></div>";
+    h += "</section>";
+  }
+
+  h += '<section aria-label="Rencana baca dan progres" class="card">';
+  h += '<div class="card-head">';
+  h += '<span class="icon-circle">' + icon(ICONS.calendar, 19) + "</span>";
+  h += '<div class="grow"><h2 class="font-display">Rencana Baca &amp; Progres</h2>' +
+    '<p class="sub">' + (store.plan
+      ? store.plan.pace + " pasal per hari · mulai " + esc(formatDateID(new Date(store.plan.started_at)))
+      : "Belum ada rencana — buat ritme harianmu sendiri.") + "</p></div>";
+  h += '<span class="pct">' + pct + "%</span>";
+  h += "</div>";
+  h += '<div class="progress-track" role="progressbar" aria-valuenow="' + doneCount +
+    '" aria-valuemin="0" aria-valuemax="' + TOTAL_CHAPTERS + '" aria-label="Progres baca ' +
+    doneCount + " dari " + TOTAL_CHAPTERS + ' pasal"><div style="width:' +
+    (doneCount / TOTAL_CHAPTERS) * 100 + '%"></div></div>';
+  h += '<p class="dim-sm">' + doneCount + " dari " + TOTAL_CHAPTERS + " pasal selesai · tersisa " +
+    remaining.length + " pasal" +
+    (remaining.length > 0 && store.plan
+      ? " · perkiraan selesai " + esc(formatDateID(addDays(new Date(), Math.ceil(remaining.length / pace) - 1)))
+      : "") + "</p>";
+  if (remaining.length === 0) {
+    h += '<p class="bookmark-verse font-display">Perjanjian Baru selesai dibaca. Puji Tuhan!</p>';
+  } else {
+    h += '<p class="target-line">' + (store.plan ? "Target hari ini" : "Pasal berikutnya") + ": " +
+      esc(todayTarget.map(function (c) { return refLabel(c.code, c.chapter); }).join(" · ")) + "</p>";
+    h += '<div class="btn-row">';
+    h += '<button type="button" class="btn-accent" data-action="open-chapter" data-code="' +
+      todayTarget[0].code + '" data-ch="' + todayTarget[0].chapter + '">' +
+      (store.plan ? "Baca Target Hari Ini" : "Mulai Membaca") + "</button>";
+    h += '<button type="button" class="btn-ring-accent" data-action="go" data-view="rencana">' +
+      (store.plan ? "Lihat Rencana &amp; Jadwal" : "Buat Rencana Baca") + "</button>";
+    h += "</div>";
+  }
+  h += "</section>";
+
+  h += '<section aria-label="Ayat yang sudah di-highlight" style="margin-top:1.5rem">';
+  h += '<button type="button" class="highlight-card" data-action="go" data-view="highlight" aria-label="' +
+    (store.highlights.length > 0
+      ? "Lihat semua " + store.highlights.length + " ayat yang di-highlight"
+      : "Buka halaman ayat yang di-highlight") + '">';
+  h += '<span class="icon-circle">' + icon(ICONS.marker, 19) + "</span>";
+  h += '<span class="grow"><span class="t font-display">Ayat yang Sudah Di-highlight</span>' +
+    '<span class="d">' + (store.highlights.length > 0
+      ? store.highlights.length + " ayat penting tersimpan di perangkat ini. Ketuk untuk melihat semuanya di halaman Highlight."
+      : "Belum ada ayat yang ditandai. Ketuk ayat saat membaca untuk menandainya; semuanya terkumpul di halaman Highlight dan tersimpan di perangkat ini.") +
+    "</span></span>";
+  if (store.highlights.length > 0) h += '<span class="badge">' + store.highlights.length + "</span>";
+  h += '<span class="chev">' + icon(ICONS.right, 18) + "</span>";
+  h += "</button></section>";
+
+  h += '<section aria-label="Baca menurut tema" class="section-pad">';
+  h += '<h2 class="font-display">Baca menurut tema</h2>';
+  h += '<p class="lead base">Ayat-ayat kunci untuk keadaan yang sedang kamu hadapi hari ini.</p>';
+  h += '<div class="themes-grid">';
+  THEMES.forEach(function (t) {
+    h += '<button type="button" data-action="open-theme" data-key="' + esc(t.key) +
+      '" aria-label="Baca tema ' + esc(t.label) + '">' +
+      '<span class="t font-display">' + esc(t.label) + "</span>" +
+      '<span class="d">' + esc(t.description) + "</span></button>";
+  });
+  h += "</div></section>";
+
+  h += '<div id="daftar-kitab" class="books-anchor section-pad">';
+  h += '<h2 class="font-display">Kitab-kitab Perjanjian Baru</h2>';
+  h += '<p class="lead sm">Ketuk nama kitab untuk melihat info kitab — penulis, tema, dan ringkasannya — ' +
+    "lalu memilih pasal. Saat membaca, ketuk ayat yang penting untuk menandainya dengan warna dan " +
+    "catatan, dan ketuk ikon bookmark di samping ayat terakhir yang dibaca.</p>";
+  GROUPS.forEach(function (group) {
+    h += '<section aria-label="' + esc(group.name) + '" class="group">';
+    h += "<h3>" + esc(group.name) + "</h3>";
+    h += '<ul class="book-list">';
+    group.books.forEach(function (b) {
+      var isOpen = state.expandedBook === b.code;
+      var bookDone = 0;
+      b.chapters.forEach(function (_, i) { if (done[chapterKey(b.code, i + 1)]) bookDone++; });
+      h += "<li>";
+      h += '<button type="button" class="book-row" aria-expanded="' + isOpen +
+        '" data-action="toggle-book" data-code="' + b.code + '">';
+      h += '<span class="name font-display">' + esc(b.name);
+      if (bookDone > 0) {
+        h += '<span class="mini-track"><span style="width:' +
+          (bookDone / b.chapters.length) * 100 + '%"></span></span>';
+      }
+      h += "</span>";
+      h += '<span class="meta">' + (bookDone > 0
+        ? bookDone + "/" + b.chapters.length + " selesai"
+        : b.chapters.length + " pasal") + "</span>";
+      h += '<span class="chev' + (isOpen ? " open" : "") + '">' + icon(ICONS.right, 18) + "</span>";
+      h += "</button>";
+      if (isOpen) {
+        h += '<div class="book-expand">';
+        h += bookInfoHTML(b.code);
+        h += '<p class="pick-label">Pilih pasal</p>';
+        h += '<div class="chapter-pills" aria-label="Pasal-pasal ' + esc(b.name) + '">';
+        b.chapters.forEach(function (_, i) {
+          var chDone = !!done[chapterKey(b.code, i + 1)];
+          h += '<button type="button"' + (chDone ? ' class="done"' : "") +
+            ' data-action="open-chapter" data-code="' + b.code + '" data-ch="' + (i + 1) +
+            '" aria-label="' + esc(b.name) + " pasal " + (i + 1) +
+            (chDone ? ", sudah selesai" : "") + '">' + (chDone ? (i + 1) + "✓" : i + 1) + "</button>";
+        });
+        h += "</div></div>";
+      }
+      h += "</li>";
+    });
+    h += "</ul></section>";
+  });
+  h += "</div>";
   return h;
 }
 
-/* ---------- Audio (suara perangkat) ---------- */
-var tts={playing:false,paused:false,idx:0,verses:[],code:null,ch:0};
-function ttsStop(silent){
-  if("speechSynthesis" in window) window.speechSynthesis.cancel();
-  tts.playing=false; tts.paused=false; tts.idx=0;
-  document.querySelectorAll(".verse.reading").forEach(function(el){el.classList.remove("reading");});
-  var main=document.getElementById("tts-main"), stop=document.getElementById("tts-stop");
-  if(main) main.innerHTML=ICON_PLAY+" Dengarkan";
-  if(stop) stop.hidden=true;
-  if(!silent) toast("Audio berhenti");
-}
-function ttsSpeakFrom(i){
-  var rateEl=document.getElementById("tts-rate");
-  var rate=rateEl?parseFloat(rateEl.value):1;
-  if(i>=tts.verses.length){ ttsStop(true); toast("Selesai mendengarkan "+refLabel(tts.code,tts.ch)); return; }
-  tts.idx=i;
-  document.querySelectorAll(".verse.reading").forEach(function(el){el.classList.remove("reading");});
-  var el=document.getElementById("v"+(i+1));
-  if(el){ el.classList.add("reading"); el.scrollIntoView({block:"center",behavior:"smooth"}); }
-  var u=new SpeechSynthesisUtterance(tts.verses[i]);
-  u.lang="id-ID"; u.rate=rate;
-  var voices=window.speechSynthesis.getVoices();
-  for(var k=0;k<voices.length;k++){
-    if(voices[k].lang && voices[k].lang.toLowerCase().indexOf("id")===0){ u.voice=voices[k]; break; }
-  }
-  u.onend=function(){ if(tts.playing && !tts.paused) ttsSpeakFrom(i+1); };
-  u.onerror=function(){ if(tts.playing && !tts.paused) ttsSpeakFrom(i+1); };
-  window.speechSynthesis.speak(u);
-}
-function ttsToggle(){
-  if(!("speechSynthesis" in window)){ toast("Perangkat ini tidak mendukung suara baca"); return; }
-  var main=document.getElementById("tts-main"), stop=document.getElementById("tts-stop");
-  if(tts.playing && !tts.paused){
-    window.speechSynthesis.pause(); tts.paused=true;
-    if(main) main.innerHTML=ICON_PLAY+" Lanjut";
-    return;
-  }
-  if(tts.playing && tts.paused){
-    window.speechSynthesis.resume(); tts.paused=false;
-    if(main) main.innerHTML=ICON_PAUSE+" Jeda";
-    return;
-  }
-  var b=BY_CODE[state.code];
-  tts.verses=(b.chapters[state.chapter-1]||[]).slice();
-  tts.code=state.code; tts.ch=state.chapter;
-  tts.playing=true; tts.paused=false;
-  if(main) main.innerHTML=ICON_PAUSE+" Jeda";
-  if(stop) stop.hidden=false;
-  var intro=new SpeechSynthesisUtterance(refLabel(tts.code,tts.ch));
-  intro.lang="id-ID";
-  var rateEl=document.getElementById("tts-rate");
-  intro.rate=rateEl?parseFloat(rateEl.value):1;
-  intro.onend=function(){ if(tts.playing && !tts.paused) ttsSpeakFrom(0); };
-  intro.onerror=function(){ if(tts.playing && !tts.paused) ttsSpeakFrom(0); };
-  window.speechSynthesis.speak(intro);
-}
+function readerHTML() {
+  var book = BY_CODE[state.bookCode];
+  var chapter = state.chapter;
+  var verses = book.chapters[chapter - 1] || [];
+  var done = doneSet();
+  var chapterDone = !!done[chapterKey(state.bookCode, chapter)];
+  var focusActive = state.focus;
+  var ft = FOCUS_THEMES[store.focusTheme];
+  var hmap = highlightMap();
+  var isFirst = chapter <= 1 && state.bookCode === BOOKS[0].code;
+  var isLast = chapter >= book.chapters.length && state.bookCode === BOOKS[BOOKS.length - 1].code;
+  var guide = (CHAPTER_GUIDE[state.bookCode] || [])[chapter - 1];
+  var h = "";
 
-/* ---------- Navigasi ---------- */
-function render(html,scrollTop){
-  ttsStop(true);
-  app.innerHTML=html;
-  if(scrollTop!==false) window.scrollTo({top:0,behavior:"instant"});
-  updateProgress();
-}
-function goHome(){ state.view="home"; render(homeHTML()); bindSearch(); }
-function goBook(code){ state.view="book"; state.code=code; render(bookHTML(code)); }
-function goChapter(code,ch,verse){
-  state.view="reader"; state.code=code; state.chapter=ch;
-  render(readerHTML(code,ch), !verse);
-  if(verse){
-    var el=document.getElementById("v"+verse);
-    if(el){
-      el.classList.add("flash");
-      setTimeout(function(){ el.scrollIntoView({block:"center",behavior:"instant"}); },60);
+  h += '<section aria-label="Membaca ' + esc(refLabel(state.bookCode, chapter)) + '">';
+  h += '<div class="reader-head"' + (focusActive ? ' style="background:' + ft.bg + '"' : "") + ">";
+  h += '<div class="row">';
+  h += '<button type="button" class="nav-btn" aria-label="Pasal sebelumnya" data-action="step" data-dir="-1"' +
+    (isFirst ? " disabled" : "") + ">" + icon(ICONS.left) + "</button>";
+  h += '<div class="reader-title"><h1 class="font-display">' + esc(book.name) + " " + chapter + "</h1>" +
+    '<p' + (focusActive ? ' style="color:' + ft.dim + '"' : "") + ">Pasal " + chapter + " dari " +
+    book.chapters.length +
+    (chapterDone ? " · sudah selesai ✓" : focusActive ? " · mode fokus" : " · ketuk ayat untuk highlight, ikon samping ayat: bookmark &amp; salin") +
+    "</p></div>";
+  h += '<div class="font-btns">';
+  h += '<button type="button" class="nav-btn a-small" aria-label="Perkecil huruf" data-action="font" data-dir="-1"' +
+    (state.fontStep <= 0 ? " disabled" : "") + ">A−</button>";
+  h += '<button type="button" class="nav-btn a-big" aria-label="Perbesar huruf" data-action="font" data-dir="1"' +
+    (state.fontStep >= 3 ? " disabled" : "") + ">A+</button>";
+  h += "</div>";
+  h += '<button type="button" class="nav-btn" aria-label="Pasal berikutnya" data-action="step" data-dir="1"' +
+    (isLast ? " disabled" : "") + ">" + icon(ICONS.right) + "</button>";
+  h += "</div>";
+
+  if (!focusActive) {
+    h += '<div class="chapter-strip" id="chapter-strip" aria-label="Pilih pasal">';
+    book.chapters.forEach(function (_, i) {
+      var ch = i + 1;
+      var active = ch === chapter;
+      var chDone = !!done[chapterKey(book.code, ch)];
+      h += '<button type="button"' + (active ? ' class="active" data-active="1"' : chDone ? ' class="done"' : "") +
+        ' data-action="open-chapter" data-code="' + book.code + '" data-ch="' + ch +
+        '" aria-label="Pasal ' + ch + (chDone ? ", sudah selesai" : "") + '"' +
+        (active ? ' aria-current="true"' : "") + ">" + (chDone && !active ? ch + "✓" : ch) + "</button>";
+    });
+    h += "</div>";
+  }
+
+  if (focusActive) {
+    h += '<div class="tool-row">';
+    Object.keys(FOCUS_THEMES).forEach(function (t) {
+      h += '<button type="button" class="focus-theme" aria-pressed="' + (store.focusTheme === t) +
+        '" aria-label="Tema fokus ' + FOCUS_THEMES[t].label + '" data-action="focus-theme" data-theme="' + t +
+        '" style="background:' + FOCUS_THEMES[t].bg + ";color:" + FOCUS_THEMES[t].text + '">' +
+        FOCUS_THEMES[t].label + "</button>";
+    });
+    h += '<button type="button" class="accent" data-action="focus-off">Keluar Mode Fokus</button>';
+    h += "</div>";
+  } else {
+    h += '<div class="tool-row">';
+    h += '<button type="button" class="accent" data-action="audio-toggle" aria-label="' +
+      (audio.status === "playing" ? "Jeda audio bacaan" : "Dengarkan " + esc(refLabel(state.bookCode, chapter))) + '">' +
+      icon(audio.status === "playing" ? ICONS.pause : ICONS.volume, 17) +
+      (audio.status === "playing" ? "Jeda" : audio.status === "paused" ? "Lanjut Dengarkan" : "Dengarkan") +
+      "</button>";
+    h += '<button type="button" class="plain" data-action="focus-on" aria-label="Masuk mode fokus">' +
+      icon(ICONS.focus, 17) + "Mode Fokus</button>";
+    h += '<button type="button" class="' + (chapterDone ? "done-btn" : "plain") +
+      '" data-action="toggle-done" aria-pressed="' + chapterDone + '" aria-label="' +
+      (chapterDone
+        ? "Batalkan tanda selesai " + esc(refLabel(state.bookCode, chapter))
+        : "Tandai " + esc(refLabel(state.bookCode, chapter)) + " selesai dibaca") + '">' +
+      icon(ICONS.check, 17) + (chapterDone ? "Sudah Selesai" : "Tandai Selesai") + "</button>";
+    h += "</div>";
+  }
+
+  if (audio.status !== "idle") {
+    h += '<div class="audio-bar" role="status" aria-label="Kontrol audio bacaan"' +
+      (focusActive ? ' style="background:transparent;color:' + ft.text + '"' : "") + ">";
+    h += '<span class="status">' + (audio.status === "paused" ? "Audio dijeda" : "Membacakan") +
+      (audio.speakingVerse ? " · ayat " + audio.speakingVerse + " dari " + verses.length : "") + "</span>";
+    if (focusActive) {
+      h += '<button type="button" class="mini-play" data-action="audio-toggle" aria-label="' +
+        (audio.status === "playing" ? "Jeda audio" : "Lanjut audio") + '">' +
+        icon(audio.status === "playing" ? ICONS.pause : ICONS.play, 13) +
+        (audio.status === "playing" ? "Jeda" : "Lanjut") + "</button>";
     }
+    [0.85, 1, 1.15].forEach(function (r) {
+      h += '<button type="button" class="rate" aria-pressed="' + (audio.rate === r) +
+        '" aria-label="Kecepatan audio ' + r + ' kali" data-action="audio-rate" data-rate="' + r + '">' +
+        (r === 1 ? "1×" : String(r).replace(".", ",") + "×") + "</button>";
+    });
+    h += '<button type="button" class="stop" data-action="audio-stop" aria-label="Berhenti mendengarkan">' +
+      icon(ICONS.stop, 12) + "Berhenti</button>";
+    h += "</div>";
   }
-}
-function goTheme(key){ state.view="theme"; state.themeKey=key; render(themeHTML(key)); }
-function doSearch(q){
-  q=(q||"").trim();
-  if(!q){ toast("Ketik kata atau referensi dulu ya"); return; }
-  state.query=q;
-  var ref=parseRef(q);
-  if(ref && ref.error){ toast(ref.error); return; }
-  if(ref){ goChapter(ref.code,ref.ch,ref.v||null); return; }
-  state.view="search";
-  render(searchHTML(q));
-}
-function bindSearch(){
-  var form=document.getElementById("search-form");
-  if(form) form.addEventListener("submit",function(e){
-    e.preventDefault();
-    doSearch(document.getElementById("q").value);
+  if (focusActive && audio.status === "idle") {
+    h += '<div class="focus-listen"><button type="button" data-action="audio-toggle" style="color:' +
+      ft.text + '" aria-label="Dengarkan ' + esc(refLabel(state.bookCode, chapter)) + '">' +
+      icon(ICONS.volume, 17) + "Dengarkan Pasal Ini</button></div>";
+  }
+  h += "</div>"; // reader-head
+
+  if (!focusActive && guide) {
+    h += '<section class="intro" aria-label="Pengantar ' + esc(book.name) + " pasal " + chapter + '">';
+    h += '<p class="kicker">Pengantar Pasal</p>';
+    h += '<h2 class="font-display">' + esc(guide[0]) + "</h2>";
+    h += "<p>" + esc(guide[1]) + "</p>";
+    h += "<details><summary>Tentang Kitab " + esc(book.name) + "</summary>" +
+      bookInfoHTML(state.bookCode) + "</details>";
+    h += "</section>";
+  }
+
+  h += '<article class="verses" style="font-size:' + FONT_SIZES[state.fontStep] + 'px">';
+  verses.forEach(function (text, i) {
+    var verse = i + 1;
+    var hl = hmap[refKey(state.bookCode, chapter, verse)];
+    var marked = isBookmarked(state.bookCode, chapter, verse);
+    var speaking = audio.speakingVerse === verse;
+    var copied = state.copiedRef === refKey(state.bookCode, chapter, verse);
+    var style = "";
+    if (speaking) style = "";
+    else if (hl) style = ' style="background:' + colorBg(hl.color) + '"';
+    h += '<div class="verse' + (state.flashVerse === verse ? " flash" : "") +
+      (marked || speaking ? " marked" : "") + (speaking ? " speaking" : "") +
+      '" id="ayat-' + verse + '"' + style + ">";
+    h += '<div class="line">';
+    h += '<button type="button" class="main" data-action="verse-tap" data-v="' + verse + '" aria-label="' +
+      esc(refLabel(state.bookCode, chapter, verse)) +
+      (hl ? ", sudah di-highlight" : "") + (marked ? ", bookmark terakhir dibaca" : "") +
+      '. Ketuk untuk highlight.">';
+    h += "<sup>" + verse + '</sup><span class="txt font-display">' + esc(text) + "</span>";
+    if (marked) {
+      h += '<span class="last-read">' + bookmarkIcon(true, 14) + "Terakhir dibaca</span>";
+    }
+    if (hl && hl.note) {
+      h += '<span class="note">Catatan: ' + esc(hl.note) + "</span>";
+    }
+    h += "</button>";
+    h += '<div class="side">';
+    h += '<button type="button"' + (marked ? ' class="on"' : "") +
+      ' data-action="verse-bookmark" data-v="' + verse + '" aria-pressed="' + marked + '" aria-label="' +
+      (marked
+        ? "Hapus bookmark " + esc(refLabel(state.bookCode, chapter, verse))
+        : "Jadikan " + esc(refLabel(state.bookCode, chapter, verse)) + " bookmark terakhir dibaca") +
+      '">' + bookmarkIcon(marked, 19) + "</button>";
+    h += '<button type="button"' + (copied ? ' class="copied"' : "") +
+      ' data-action="verse-copy" data-v="' + verse + '" aria-label="Salin ayat ' +
+      esc(refLabel(state.bookCode, chapter, verse)) + '">' +
+      (copied ? icon(ICONS.check, 18) : copyIcon(18)) + "</button>";
+    h += "</div></div></div>";
   });
-}
-function randomVerse(){
-  var b=BOOKS[Math.floor(Math.random()*BOOKS.length)];
-  var ch=1+Math.floor(Math.random()*b.chapters.length);
-  var v=1+Math.floor(Math.random()*b.chapters[ch-1].length);
-  goChapter(b.code,ch,v);
-  toast(refLabel(b.code,ch,v));
+  h += "</article>";
+
+  if (!focusActive && guide) {
+    h += '<section class="reflection" aria-label="Renungan singkat akhir pasal">';
+    h += '<p class="kicker">Renungan Singkat</p>';
+    h += '<p class="body font-display">' + esc(guide[2]) + "</p>";
+    h += '<p class="hint">Berhenti sejenak, renungkan, lalu bawa dalam doa sebelum lanjut ke pasal berikutnya.</p>';
+    h += "</section>";
+  }
+
+  h += '<div class="done-wrap">';
+  h += '<button type="button"' + (chapterDone ? ' class="is-done"' : "") +
+    ' data-action="toggle-done" aria-pressed="' + chapterDone + '" aria-label="' +
+    (chapterDone
+      ? "Batalkan tanda selesai " + esc(refLabel(state.bookCode, chapter))
+      : "Tandai " + esc(refLabel(state.bookCode, chapter)) + " selesai dibaca") + '">' +
+    icon(ICONS.check, 19) +
+    (chapterDone
+      ? esc(refLabel(state.bookCode, chapter)) + " Sudah Selesai — Ketuk untuk Membatalkan"
+      : "Tandai " + esc(refLabel(state.bookCode, chapter)) + " Selesai Dibaca") +
+    "</button>";
+  h += "<p" + (focusActive ? ' style="color:' + ft.dim + '"' : "") + ">Progres keseluruhan: " +
+    store.progress.length + " dari " + TOTAL_CHAPTERS + " pasal (" +
+    Math.round((store.progress.length / TOTAL_CHAPTERS) * 100) + "%)" +
+    (store.plan ? " · rencana " + store.plan.pace + " pasal/hari" : "") + "</p>";
+  h += "</div>";
+
+  h += '<div class="chapter-nav">';
+  h += '<button type="button" data-action="step" data-dir="-1">' + icon(ICONS.left, 18) + "Pasal sebelumnya</button>";
+  h += '<button type="button" data-action="step" data-dir="1">Pasal berikutnya' + icon(ICONS.right, 18) + "</button>";
+  h += "</div>";
+  h += "</section>";
+  return h;
 }
 
-document.addEventListener("click",function(e){
-  var el=e.target.closest("[data-action]");
-  if(!el) return;
-  var a=el.getAttribute("data-action");
-  if(a==="home") goHome();
-  else if(a==="open-book") goBook(el.getAttribute("data-code"));
-  else if(a==="open-chapter") goChapter(el.getAttribute("data-code"),parseInt(el.getAttribute("data-ch"),10));
-  else if(a==="open-verse") goChapter(el.getAttribute("data-code"),parseInt(el.getAttribute("data-ch"),10),parseInt(el.getAttribute("data-v"),10));
-  else if(a==="open-theme") goTheme(el.getAttribute("data-key"));
-  else if(a==="search-keyword") doSearch(el.getAttribute("data-q"));
-  else if(a==="random-verse") randomVerse();
-  else if(a==="copy-verse"){
-    e.stopPropagation();
-    copyText(verseCopyText(el.getAttribute("data-code"),parseInt(el.getAttribute("data-ch"),10),parseInt(el.getAttribute("data-v"),10)));
+function streakDays() {
+  var days = {};
+  store.progress.forEach(function (r) { days[localDayKey(new Date(r.completed_at))] = true; });
+  var cursor = new Date();
+  if (!days[localDayKey(cursor)]) cursor = addDays(cursor, -1);
+  var streak = 0;
+  while (days[localDayKey(cursor)]) {
+    streak++;
+    cursor = addDays(cursor, -1);
   }
-  else if(a==="copy-chapter"){
-    var code=el.getAttribute("data-code"), ch=parseInt(el.getAttribute("data-ch"),10);
-    var b=BY_CODE[code];
-    var lines=b.chapters[ch-1].map(function(t,i){ return (i+1)+" "+t; });
-    copyText(refLabel(code,ch)+" (AYT)\n\n"+lines.join("\n"),"Pasal disalin ✓");
-  }
-  else if(a==="goto-search"){
-    goHome();
-    setTimeout(function(){
-      var q=document.getElementById("q");
-      if(q){ q.scrollIntoView({block:"center",behavior:"smooth"}); q.focus({preventScroll:true}); }
-    },60);
-  }
-  else if(a==="toggle-theme"){
-    var root=document.documentElement;
-    var dark = root.getAttribute("data-theme")==="dark" ||
-      (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
-    root.setAttribute("data-theme", dark?"light":"dark");
-    document.getElementById("theme-lbl").textContent = dark?"Gelap":"Terang";
-  }
-  else if(a==="font-up"||a==="font-down"){
-    state.font=Math.min(24,Math.max(15,state.font+(a==="font-up"?1:-1)));
-    var vs=document.getElementById("verses");
-    if(vs) vs.style.fontSize=state.font+"px";
-  }
-  else if(a==="tts-toggle") ttsToggle();
-  else if(a==="tts-stop") ttsStop(false);
-});
-document.addEventListener("keydown",function(e){
-  if((e.key==="Enter"||e.key===" ") && e.target.classList && e.target.classList.contains("result")){
-    e.preventDefault(); e.target.click();
-  }
-});
-function updateProgress(){
-  var bar=document.querySelector("#progress>div");
-  if(!bar) return;
-  if(state.view!=="reader"){ bar.style.width="0"; return; }
-  var max=document.documentElement.scrollHeight-window.innerHeight;
-  bar.style.width=(max>0?Math.min(100,(window.scrollY/max)*100):0)+"%";
+  return streak;
 }
-window.addEventListener("scroll",updateProgress,{passive:true});
-window.addEventListener("beforeunload",function(){ if("speechSynthesis" in window) window.speechSynthesis.cancel(); });
 
-if(window.matchMedia("(prefers-color-scheme: dark)").matches){
-  document.getElementById("theme-lbl").textContent="Terang";
+function planHTML() {
+  var done = doneSet();
+  var doneCount = store.progress.length;
+  var remaining = ALL_CHAPTERS.filter(function (c) { return !done[chapterKey(c.code, c.chapter)]; });
+  var pace = store.plan ? store.plan.pace : state.planPace;
+  var pct = Math.round((doneCount / TOTAL_CHAPTERS) * 100);
+  var streak = streakDays();
+  var todayKey = localDayKey(new Date());
+  var doneToday = store.progress.filter(function (r) {
+    return localDayKey(new Date(r.completed_at)) === todayKey;
+  }).length;
+  var finishDate = remaining.length
+    ? addDays(new Date(), Math.ceil(remaining.length / pace) - 1)
+    : null;
+  var schedule = [];
+  for (var i = 0; i < Math.min(remaining.length, pace * 7); i += pace) {
+    schedule.push({ date: addDays(new Date(), schedule.length), chapters: remaining.slice(i, i + pace) });
+  }
+  var paceOptions = [
+    { pace: 1, label: "1 pasal/hari · ±260 hari" },
+    { pace: 2, label: "2 pasal/hari · ±130 hari" },
+    { pace: 3, label: "3 pasal/hari · ±87 hari" },
+    { pace: 5, label: "5 pasal/hari · ±52 hari" }
+  ];
+  var h = '<section class="page" aria-label="Rencana baca dan progres">';
+  h += '<h1 class="font-display">Rencana Baca</h1>';
+  h += '<p class="lead">Baca Perjanjian Baru berurutan dari Matius sampai Wahyu. Tandai pasal yang ' +
+    "selesai di halaman Baca (tombol “Tandai Selesai”), progres dan jadwalmu menyesuaikan otomatis. " +
+    "Progres dan rencana tersimpan di perangkat ini.</p>";
+
+  h += '<div class="plan-summary"><div class="top"><div>';
+  h += '<p class="pct-big font-display">' + pct + "%</p>";
+  h += '<p class="sub">' + doneCount + " dari " + TOTAL_CHAPTERS + " pasal selesai · tersisa " +
+    remaining.length + "</p></div>";
+  h += '<div class="right">';
+  if (streak > 0) h += '<p class="streak">' + streak + " hari beruntun</p>";
+  h += '<p class="dim">Hari ini: ' + doneToday + " pasal selesai</p>";
+  if (finishDate && store.plan) {
+    h += '<p class="dim">Perkiraan selesai ' + esc(formatDateID(finishDate)) + "</p>";
+  }
+  h += "</div></div>";
+  h += '<div class="progress-track" role="progressbar" aria-valuenow="' + doneCount +
+    '" aria-valuemin="0" aria-valuemax="' + TOTAL_CHAPTERS + '" aria-label="Progres baca ' +
+    doneCount + " dari " + TOTAL_CHAPTERS + ' pasal"><div style="width:' +
+    (doneCount / TOTAL_CHAPTERS) * 100 + '%"></div></div>';
+  if (remaining.length === 0) {
+    h += '<p class="finished font-display">Seluruh Perjanjian Baru selesai dibaca. Puji Tuhan!</p>';
+  }
+  h += "</div>";
+
+  h += '<h2 class="sec font-display">' + (store.plan ? "Ritme Bacaanmu" : "Pilih Ritme Bacaan") + "</h2>";
+  if (store.plan) {
+    h += '<p class="lead">Aktif sejak ' + esc(formatDateID(new Date(store.plan.started_at))) + " · " +
+      store.plan.pace + " pasal per hari. Mengganti ritme tidak menghapus progres.</p>";
+  }
+  h += '<div class="pace-grid" role="radiogroup" aria-label="Ritme rencana baca">';
+  paceOptions.forEach(function (o) {
+    h += '<button type="button" role="radio" aria-checked="' + (state.planPace === o.pace) +
+      '" aria-label="' + esc(o.label) + '" data-action="plan-pace" data-pace="' + o.pace + '">' +
+      esc(o.label) + "</button>";
+  });
+  h += "</div>";
+  h += '<div class="plan-actions">';
+  h += '<button type="button" class="primary" data-action="plan-set">' +
+    (store.plan
+      ? (store.plan.pace === state.planPace ? "Rencana Sudah Aktif" : "Ubah Ritme Rencana")
+      : "Mulai Rencana Baca") + "</button>";
+  if (store.plan) {
+    h += '<button type="button" class="danger" data-action="plan-clear">Hentikan Rencana</button>';
+  }
+  h += "</div>";
+
+  if (remaining.length > 0) {
+    h += '<h2 class="sec font-display">' + (store.plan ? "Target Hari Ini" : "Mulai dari Sini") + "</h2>";
+    h += '<ul class="today-list">';
+    remaining.slice(0, pace).forEach(function (c) {
+      var guide = (CHAPTER_GUIDE[c.code] || [])[c.chapter - 1];
+      h += "<li>";
+      h += '<button type="button" class="open" data-action="open-chapter" data-code="' + c.code +
+        '" data-ch="' + c.chapter + '" aria-label="Baca ' + esc(refLabel(c.code, c.chapter)) + '">' +
+        '<span class="t font-display">' + esc(refLabel(c.code, c.chapter)) + "</span>" +
+        '<span class="d">' + esc(guide ? guide[0] : "Ketuk untuk membaca") + "</span></button>";
+      h += '<button type="button" class="finish" data-action="plan-finish" data-code="' + c.code +
+        '" data-ch="' + c.chapter + '" aria-label="Tandai ' + esc(refLabel(c.code, c.chapter)) +
+        ' selesai">' + icon(ICONS.check, 16) + "Selesai</button>";
+      h += "</li>";
+    });
+    h += "</ul>";
+
+    h += '<h2 class="sec font-display">Jadwal 7 Hari Berikutnya</h2>';
+    h += '<p class="lead">Berdasarkan pasal yang belum selesai' +
+      (store.plan ? "" : " dan ritme yang dipilih di atas") +
+      " — kalau satu hari terlewat, jadwal bergeser sendiri, tidak menumpuk.</p>";
+    h += '<ul class="schedule">';
+    schedule.forEach(function (day, idx) {
+      h += "<li>";
+      h += '<span class="day">' + (idx === 0
+        ? "Hari ini"
+        : esc(day.date.toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short" }))) +
+        "</span>";
+      h += '<span class="refs">';
+      day.chapters.forEach(function (c) {
+        h += '<button type="button" data-action="open-chapter" data-code="' + c.code + '" data-ch="' +
+          c.chapter + '" aria-label="Baca ' + esc(refLabel(c.code, c.chapter)) + '">' +
+          esc(refLabel(c.code, c.chapter)) + "</button>";
+      });
+      h += "</span></li>";
+    });
+    h += "</ul>";
+  }
+
+  h += '<h2 class="sec font-display">Progres per Kitab</h2>';
+  h += '<ul class="book-progress">';
+  BOOKS.forEach(function (b) {
+    var bookDone = 0, nextIdx = -1;
+    b.chapters.forEach(function (_, i) {
+      if (done[chapterKey(b.code, i + 1)]) bookDone++;
+      else if (nextIdx === -1) nextIdx = i;
+    });
+    h += "<li>";
+    h += '<button type="button" data-action="open-chapter" data-code="' + b.code + '" data-ch="' +
+      (nextIdx >= 0 ? nextIdx + 1 : 1) + '" aria-label="' + esc(b.name) + ": " + bookDone + " dari " +
+      b.chapters.length + ' pasal selesai. Ketuk untuk membaca.">';
+    h += '<span class="grow"><span class="name font-display">' + esc(b.name) +
+      (bookDone === b.chapters.length ? " ✓" : "") + "</span>" +
+      '<span class="track"><span style="width:' + (bookDone / b.chapters.length) * 100 +
+      '%"></span></span></span>';
+    h += '<span class="count">' + bookDone + "/" + b.chapters.length + "</span>";
+    h += "</button></li>";
+  });
+  h += "</ul>";
+
+  if (doneCount > 0) {
+    h += '<div class="reset-card">';
+    h += '<h2 class="font-display">Mulai dari Awal Lagi</h2>';
+    h += "<p>Menghapus semua tanda pasal selesai (" + doneCount +
+      " pasal). Highlight dan bookmark tidak terpengaruh.</p>";
+    if (state.confirmReset) {
+      h += '<div class="row">';
+      h += '<button type="button" class="confirm" data-action="plan-reset">Ya, Reset Progres</button>';
+      h += '<button type="button" class="cancel" data-action="plan-reset-cancel">Batal</button>';
+      h += "</div>";
+    } else {
+      h += '<div class="row"><button type="button" class="start" data-action="plan-reset-ask">Reset Progres Baca</button></div>';
+    }
+    h += "</div>";
+  }
+  h += "</section>";
+  return h;
 }
-goHome();
+
+function highlightsHTML() {
+  var highlights = store.highlights.slice().sort(function (a, b) {
+    return new Date(b.created_at) - new Date(a.created_at);
+  });
+  var filter = state.highlightFilter;
+  var shown = filter === "semua"
+    ? highlights
+    : highlights.filter(function (x) { return x.color === filter; });
+  var h = '<section class="page" aria-label="Halaman ayat yang sudah di-highlight">';
+  h += '<h1 class="font-display">Ayat yang Sudah Di-highlight</h1>';
+  h += '<p class="lead">' + (highlights.length === 0
+    ? "Belum ada ayat yang ditandai."
+    : highlights.length + " ayat ditandai. Ketuk untuk membuka di pasal asalnya.") +
+    " Highlight dan bookmark tersimpan di perangkat ini — kalau ganti HP atau browser, tandanya tidak ikut.</p>";
+
+  if (highlights.length > 0) {
+    h += '<div class="filter-row" aria-label="Saring berdasarkan warna">';
+    h += '<button type="button" class="all" aria-pressed="' + (filter === "semua") +
+      '" data-action="hl-filter" data-color="semua">Semua</button>';
+    COLORS.forEach(function (c) {
+      var count = highlights.filter(function (x) { return x.color === c.key; }).length;
+      h += '<button type="button" class="color" aria-pressed="' + (filter === c.key) +
+        '" aria-label="Saring warna ' + c.label + '" data-action="hl-filter" data-color="' + c.key +
+        '" style="background:' + c.swatch + '">' + c.label + " (" + count + ")</button>";
+    });
+    h += "</div>";
+  }
+
+  if (highlights.length === 0) {
+    h += '<div class="empty-card">';
+    h += '<p class="t font-display">Firman yang menyentuh hati layak ditandai.</p>';
+    h += "<p>Buka tab <strong>Baca</strong>, lalu ketuk ayat yang penting untuk memberi warna dan " +
+      "catatan. Ayat-ayat itu akan terkumpul di sini.</p>";
+    h += "</div>";
+  } else if (shown.length === 0) {
+    h += '<p class="lead" style="margin-top:2rem">Tidak ada ayat dengan warna ini.</p>';
+  }
+
+  h += '<ul class="hl-list">';
+  shown.forEach(function (x) {
+    h += "<li>";
+    h += '<button type="button" class="open" data-action="open-verse" data-code="' + x.book +
+      '" data-ch="' + x.chapter + '" data-v="' + x.verse + '" aria-label="Buka ' +
+      esc(refLabel(x.book, x.chapter, x.verse)) + '">';
+    h += '<span class="verse-text font-display" style="background:' + colorBg(x.color) + '">' +
+      esc(verseText(x.book, x.chapter, x.verse)) + "</span>";
+    h += '<span class="meta"><span class="ref">' + esc(refLabel(x.book, x.chapter, x.verse)) +
+      '</span><span class="date">' +
+      esc(new Date(x.created_at).toLocaleDateString("id-ID", {
+        day: "numeric", month: "short", year: "numeric"
+      })) + "</span></span>";
+    if (x.note) h += '<span class="note">“' + esc(x.note) + '”</span>';
+    h += "</button>";
+    h += '<div class="del-row"><button type="button" class="del" data-action="hl-delete" data-code="' +
+      x.book + '" data-ch="' + x.chapter + '" data-v="' + x.verse + '" aria-label="Hapus highlight ' +
+      esc(refLabel(x.book, x.chapter, x.verse)) + '">' + icon(ICONS.trash, 15) + "Hapus</button></div>";
+    h += "</li>";
+  });
+  h += "</ul></section>";
+  return h;
+}
+
+function highlightMatchHTML(text, query) {
+  var q = query.trim();
+  if (!q) return esc(text);
+  var idx = text.toLowerCase().indexOf(q.toLowerCase());
+  if (idx < 0) return esc(text);
+  return esc(text.slice(0, idx)) + "<mark>" + esc(text.slice(idx, idx + q.length)) + "</mark>" +
+    esc(text.slice(idx + q.length));
+}
+
+function searchHTML() {
+  var theme = null;
+  THEMES.forEach(function (t) { if (t.key === state.cariThemeKey) theme = t; });
+  if (!theme) theme = THEMES[0];
+  var submitted = state.searchSubmitted;
+  var hits = searchVerses(submitted, 100);
+  var h = '<section class="page" aria-label="Cari tema dan ayat">';
+  h += '<h1 class="font-display">Cari Tema &amp; Ayat</h1>';
+  h += '<p class="lead">Sedang butuh firman tentang hal tertentu? Pilih tema di bawah — ayat-ayat ' +
+    "kuncinya langsung tampil. Atau cari kata/frasa sendiri di seluruh Perjanjian Baru.</p>";
+
+  h += '<div class="theme-chips" aria-label="Pilih tema">';
+  THEMES.forEach(function (t) {
+    h += '<button type="button" aria-pressed="' + (state.cariThemeKey === t.key) +
+      '" aria-label="Tema ' + esc(t.label) + '" data-action="cari-theme" data-key="' + esc(t.key) + '">' +
+      esc(t.label) + "</button>";
+  });
+  h += "</div>";
+
+  h += '<div class="theme-detail">';
+  h += '<h2 class="font-display">Tema: ' + esc(theme.label) + "</h2>";
+  h += '<p class="desc">' + esc(theme.description) + "</p>";
+  h += "<ul>";
+  theme.refs.forEach(function (r) {
+    h += '<li><button type="button" data-action="open-verse" data-code="' + r[0] + '" data-ch="' + r[1] +
+      '" data-v="' + r[2] + '" aria-label="Buka ' + esc(refLabel(r[0], r[1], r[2])) + '">' +
+      '<span class="vt font-display">“' + esc(verseText(r[0], r[1], r[2])) + '”</span>' +
+      '<span class="vr">' + esc(refLabel(r[0], r[1], r[2])) + "</span></button></li>";
+  });
+  h += "</ul>";
+  h += '<div style="margin-top:1rem"><button type="button" class="btn-ring-accent" ' +
+    'data-action="search-keyword" data-q="' + esc(theme.keyword) +
+    '" aria-label="Lihat semua ayat mengandung kata ' + esc(theme.keyword) + '">' +
+    "Lihat Semua Ayat tentang “" + esc(theme.keyword) + "”</button></div>";
+  h += "</div>";
+
+  h += '<h2 class="sec font-display">Cari Kata Sendiri</h2>';
+  h += '<p class="lead">Misalnya “kasih”, “damai sejahtera”, atau “jangan takut” — atau ketik ' +
+    "referensi seperti “Yohanes 3:16” untuk langsung membuka ayatnya.</p>";
+  h += '<form class="search-form" id="search-form">';
+  h += '<label class="sr-only" for="cari-ayat">Kata kunci pencarian ayat</label>';
+  h += '<input id="cari-ayat" type="search" value="' + esc(state.searchQuery) +
+    '" placeholder="Kata kunci (min. 3 huruf)…" autocomplete="off" />';
+  h += '<button type="submit">Cari</button>';
+  h += "</form>";
+
+  h += '<div id="search-results" style="scroll-margin-top:5rem">';
+  if (submitted.trim().length >= 3) {
+    h += '<p class="search-status" role="status">' + (hits.length === 0
+      ? "Tidak ditemukan ayat mengandung “" + esc(submitted.trim()) + "”."
+      : hits.length + (hits.length >= 100 ? "+" : "") + " ayat mengandung “" + esc(submitted.trim()) +
+        "”" + (hits.length >= 100 ? " (menampilkan 100 pertama)" : "") + ".") + "</p>";
+  } else if (submitted) {
+    h += '<p class="search-status" role="status">Ketik minimal 3 huruf untuk mencari.</p>';
+  }
+  h += '<ul class="hit-list">';
+  hits.forEach(function (hit) {
+    h += '<li><button type="button" data-action="open-verse" data-code="' + hit.code + '" data-ch="' +
+      hit.chapter + '" data-v="' + hit.verse + '" aria-label="Buka ' +
+      esc(refLabel(hit.code, hit.chapter, hit.verse)) + '">' +
+      '<span class="ref">' + esc(refLabel(hit.code, hit.chapter, hit.verse)) + "</span>" +
+      '<span class="vt font-display">' + highlightMatchHTML(hit.text, submitted) + "</span>" +
+      "</button></li>";
+  });
+  h += "</ul></div></section>";
+  return h;
+}
+
+function navHTML() {
+  var items = [
+    ["beranda", "Beranda", ICONS.home],
+    ["baca", "Baca", ICONS.book],
+    ["rencana", "Rencana", ICONS.calendar],
+    ["highlight", "Highlight" + (store.highlights.length ? " (" + store.highlights.length + ")" : ""), ICONS.marker],
+    ["cari", "Cari Tema", ICONS.search]
+  ];
+  var h = '<nav class="main-nav" aria-label="Navigasi utama"><div class="in">';
+  items.forEach(function (item) {
+    h += '<button type="button" data-action="go" data-view="' + item[0] + '"' +
+      (state.view === item[0] ? ' aria-current="page"' : "") + ">" +
+      icon(item[2], 21) + esc(item[1]) + "</button>";
+  });
+  h += "</div></nav>";
+  return h;
+}
+
+function sheetHTML() {
+  var s = state.sheet;
+  if (!s) return "";
+  var label = refLabel(s.book, s.chapter, s.verse);
+  var existing = highlightMap()[refKey(s.book, s.chapter, s.verse)];
+  var marked = isBookmarked(s.book, s.chapter, s.verse);
+  var h = '<div class="sheet-overlay" data-action="sheet-close" role="dialog" aria-modal="true" ' +
+    'aria-label="Highlight ' + esc(label) + '">';
+  h += '<div class="sheet" data-sheet-panel="1">';
+  h += '<div class="head"><h2 class="font-display">' + esc(label) + "</h2>" +
+    '<button type="button" class="close" data-action="sheet-close" aria-label="Tutup">' +
+    icon(ICONS.x) + "</button></div>";
+  h += '<p class="preview font-display" style="background:' + colorBg(s.color) + '">' +
+    esc(verseText(s.book, s.chapter, s.verse)) + "</p>";
+  h += '<button type="button" class="bookmark-btn' + (marked ? " on" : "") +
+    '" data-action="sheet-bookmark" aria-pressed="' + marked + '">' +
+    bookmarkIcon(marked, 19) +
+    (marked ? "Hapus Bookmark Terakhir Dibaca" : "Tandai sebagai Terakhir Dibaca") + "</button>";
+  h += '<p class="label">Warna penanda</p>';
+  h += '<div class="colors" role="radiogroup" aria-label="Warna penanda">';
+  COLORS.forEach(function (c) {
+    h += '<button type="button" role="radio" aria-checked="' + (s.color === c.key) +
+      '" aria-label="Warna ' + c.label + '" data-action="sheet-color" data-color="' + c.key +
+      '" style="background:' + c.swatch + '">' +
+      (s.color === c.key ? icon(ICONS.check, 18) : c.label) + "</button>";
+  });
+  h += "</div>";
+  h += '<label class="label" for="catatan-ayat" style="display:block">Catatan ' +
+    '<span class="opt">(boleh kosong)</span></label>';
+  h += '<textarea id="catatan-ayat" rows="3" placeholder="Mengapa ayat ini penting bagi saya…">' +
+    esc(s.note) + "</textarea>";
+  if (s.error) h += '<p class="error" role="alert">' + esc(s.error) + "</p>";
+  h += '<div class="actions">';
+  if (existing) {
+    h += '<button type="button" class="del" data-action="sheet-delete">' +
+      icon(ICONS.trash, 17) + "Hapus</button>";
+  }
+  h += '<button type="button" class="save" data-action="sheet-save">' +
+    (existing ? "Simpan Perubahan" : "Tandai Ayat Ini") + "</button>";
+  h += "</div>";
+  h += '<p class="local-note">Tersimpan di perangkat ini.</p>';
+  h += "</div></div>";
+  return h;
+}
+
+/* ---------- render ---------- */
+function render() {
+  var focusActive = state.focus && state.view === "baca";
+  var ft = FOCUS_THEMES[store.focusTheme];
+  document.body.style.background = focusActive ? ft.bg : "";
+  document.body.style.color = focusActive ? ft.text : "";
+  mainEl.className = focusActive ? "focus" : "";
+  var html = "";
+  if (state.view === "beranda") html = homeHTML();
+  else if (state.view === "baca") html = readerHTML();
+  else if (state.view === "rencana") html = planHTML();
+  else if (state.view === "highlight") html = highlightsHTML();
+  else if (state.view === "cari") html = searchHTML();
+  if (!focusActive) html += footerHTML();
+  mainEl.innerHTML = html;
+  navSlot.innerHTML = focusActive ? "" : navHTML();
+  sheetSlot.innerHTML = sheetHTML();
+  var strip = document.getElementById("chapter-strip");
+  if (strip) {
+    var active = strip.querySelector("[data-active]");
+    if (active) strip.scrollLeft = active.offsetLeft - strip.clientWidth / 2 + active.clientWidth / 2;
+  }
+  var form = document.getElementById("search-form");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      submitSearch(document.getElementById("cari-ayat").value);
+    });
+  }
+}
+function renderKeepScroll() {
+  var y = window.scrollY;
+  render();
+  window.scrollTo({ top: y });
+}
+function submitSearch(q) {
+  q = (q || "").trim();
+  state.searchQuery = q;
+  var ref = parseRef(q);
+  if (ref && ref.error) { showNotice(ref.error); return; }
+  if (ref) { openChapter(ref.code, ref.ch, ref.v || null); return; }
+  state.searchSubmitted = q;
+  renderKeepScroll();
+  var res = document.getElementById("search-results");
+  if (res && q) res.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function openSheet(code, ch, v) {
+  var existing = highlightMap()[refKey(code, ch, v)];
+  state.sheet = {
+    book: code, chapter: ch, verse: v,
+    color: existing ? existing.color : "kuning",
+    note: existing ? (existing.note || "") : "",
+    error: ""
+  };
+  renderKeepScroll();
+}
+
+/* ---------- peristiwa ---------- */
+document.addEventListener("click", function (e) {
+  var el = e.target.closest ? e.target.closest("[data-action]") : null;
+  if (!el) return;
+  var a = el.getAttribute("data-action");
+  var code = el.getAttribute("data-code");
+  var ch = parseInt(el.getAttribute("data-ch"), 10);
+  var v = parseInt(el.getAttribute("data-v"), 10);
+
+  if (a === "sheet-close") {
+    if (el.classList.contains("sheet-overlay") && e.target !== el) return;
+    state.sheet = null;
+    renderKeepScroll();
+  }
+  else if (a === "go") goView(el.getAttribute("data-view"));
+  else if (a === "continue") {
+    if (store.bookmark) openChapter(store.bookmark.book, store.bookmark.chapter, store.bookmark.verse);
+    else openChapter(state.bookCode, state.chapter);
+  }
+  else if (a === "scroll-books") {
+    var books = document.getElementById("daftar-kitab");
+    if (books) books.scrollIntoView({ behavior: "smooth" });
+  }
+  else if (a === "daily-audio") toggleDailyAudio();
+  else if (a === "clear-bookmark") {
+    store.bookmark = null;
+    persist();
+    showNotice("Bookmark dihapus.");
+    renderKeepScroll();
+  }
+  else if (a === "toggle-book") {
+    state.expandedBook = state.expandedBook === code ? null : code;
+    renderKeepScroll();
+  }
+  else if (a === "open-chapter") openChapter(code, ch);
+  else if (a === "open-verse") openChapter(code, ch, v);
+  else if (a === "open-theme") {
+    state.cariThemeKey = el.getAttribute("data-key");
+    goView("cari");
+  }
+  else if (a === "cari-theme") {
+    state.cariThemeKey = el.getAttribute("data-key");
+    renderKeepScroll();
+  }
+  else if (a === "search-keyword") {
+    state.searchQuery = el.getAttribute("data-q");
+    state.searchSubmitted = el.getAttribute("data-q");
+    renderKeepScroll();
+    var res = document.getElementById("search-results");
+    if (res) res.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  else if (a === "step") stepChapter(parseInt(el.getAttribute("data-dir"), 10));
+  else if (a === "font") {
+    state.fontStep = Math.min(3, Math.max(0, state.fontStep + parseInt(el.getAttribute("data-dir"), 10)));
+    saveSettings();
+    renderKeepScroll();
+  }
+  else if (a === "focus-on") { state.focus = true; renderKeepScroll(); }
+  else if (a === "focus-off") { state.focus = false; renderKeepScroll(); }
+  else if (a === "focus-theme") {
+    store.focusTheme = el.getAttribute("data-theme");
+    persist();
+    renderKeepScroll();
+  }
+  else if (a === "audio-toggle") {
+    if (audio.status === "playing") pauseAudio();
+    else startAudio();
+  }
+  else if (a === "audio-stop") { stopAudio(); renderKeepScroll(); }
+  else if (a === "audio-rate") changeAudioRate(parseFloat(el.getAttribute("data-rate")));
+  else if (a === "toggle-done") {
+    toggleDone(state.bookCode, state.chapter);
+    renderKeepScroll();
+  }
+  else if (a === "verse-tap") openSheet(state.bookCode, state.chapter, v);
+  else if (a === "verse-bookmark") {
+    toggleBookmark(state.bookCode, state.chapter, v);
+    renderKeepScroll();
+  }
+  else if (a === "verse-copy") copyVerse(state.bookCode, state.chapter, v);
+  else if (a === "sheet-bookmark" && state.sheet) {
+    toggleBookmark(state.sheet.book, state.sheet.chapter, state.sheet.verse);
+    state.sheet = null;
+    renderKeepScroll();
+  }
+  else if (a === "sheet-color" && state.sheet) {
+    var ta = document.getElementById("catatan-ayat");
+    if (ta) state.sheet.note = ta.value;
+    state.sheet.color = el.getAttribute("data-color");
+    renderKeepScroll();
+  }
+  else if (a === "sheet-save" && state.sheet) {
+    var noteEl = document.getElementById("catatan-ayat");
+    var note = noteEl ? noteEl.value.trim() : "";
+    var s = state.sheet;
+    var label = refLabel(s.book, s.chapter, s.verse);
+    var found = null;
+    store.highlights.forEach(function (x) {
+      if (x.book === s.book && x.chapter === s.chapter && x.verse === s.verse) found = x;
+    });
+    if (found) {
+      found.color = s.color;
+      found.note = note;
+    } else {
+      store.highlights.push({
+        book: s.book, chapter: s.chapter, verse: s.verse,
+        color: s.color, note: note, created_at: new Date().toISOString()
+      });
+    }
+    persist();
+    state.sheet = null;
+    showNotice(label + " ditandai.");
+    renderKeepScroll();
+  }
+  else if (a === "sheet-delete" && state.sheet) {
+    var s2 = state.sheet;
+    store.highlights = store.highlights.filter(function (x) {
+      return !(x.book === s2.book && x.chapter === s2.chapter && x.verse === s2.verse);
+    });
+    persist();
+    state.sheet = null;
+    showNotice("Highlight " + refLabel(s2.book, s2.chapter, s2.verse) + " dihapus.");
+    renderKeepScroll();
+  }
+  else if (a === "hl-filter") {
+    state.highlightFilter = el.getAttribute("data-color");
+    renderKeepScroll();
+  }
+  else if (a === "hl-delete") {
+    store.highlights = store.highlights.filter(function (x) {
+      return !(x.book === code && x.chapter === ch && x.verse === v);
+    });
+    persist();
+    showNotice("Highlight " + refLabel(code, ch, v) + " dihapus.");
+    renderKeepScroll();
+  }
+  else if (a === "plan-pace") {
+    state.planPace = parseInt(el.getAttribute("data-pace"), 10);
+    renderKeepScroll();
+  }
+  else if (a === "plan-set") {
+    var pace = state.planPace;
+    if (!store.plan || store.plan.pace !== pace) {
+      store.plan = {
+        pace: pace,
+        started_at: store.plan ? store.plan.started_at : new Date().toISOString()
+      };
+      persist();
+      showNotice("Rencana baca aktif: " + pace + " pasal per hari.");
+    }
+    renderKeepScroll();
+  }
+  else if (a === "plan-clear") {
+    store.plan = null;
+    persist();
+    showNotice("Rencana baca dihentikan. Progres tetap tersimpan.");
+    renderKeepScroll();
+  }
+  else if (a === "plan-finish") {
+    toggleDone(code, ch);
+    renderKeepScroll();
+  }
+  else if (a === "plan-reset-ask") { state.confirmReset = true; renderKeepScroll(); }
+  else if (a === "plan-reset-cancel") { state.confirmReset = false; renderKeepScroll(); }
+  else if (a === "plan-reset") {
+    store.progress = [];
+    persist();
+    state.confirmReset = false;
+    showNotice("Progres baca direset ke nol.");
+    renderKeepScroll();
+  }
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && state.sheet) {
+    state.sheet = null;
+    renderKeepScroll();
+  }
+});
+window.addEventListener("beforeunload", function () {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+});
+
+render();
+
 </script>
 </body>
 </html>
